@@ -602,12 +602,17 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
   const tradingPick = TRADING_PODCASTS[now.getDay() % TRADING_PODCASTS.length];
 
   function podcastCard(p, label, color) {
-    return `<div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color}">
-      <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
-      <div style="font-size:0.88rem;font-weight:700;margin-bottom:2px">${p.name}</div>
-      <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
-      <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
-    </div>`;
+    return `<a href="${p.link}" target="_blank" style="text-decoration:none;display:block">
+      <div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color};cursor:pointer;transition:opacity 0.15s" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+        <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
+          <div style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</div>
+          <div style="font-size:0.7rem;color:${color};font-weight:700">Open ↗</div>
+        </div>
+        <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
+        <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
+      </div>
+    </a>`;
   }
 
   document.getElementById('today-podcasts').innerHTML =
@@ -619,18 +624,21 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
 (function renderPodcasts() {
   function podList(arr, color) {
     return arr.map(p => `
-      <div style="padding:12px 0;border-bottom:1px solid var(--border)">
-        <div style="display:flex;align-items:flex-start;gap:10px">
+      <a href="${p.link}" target="_blank" style="text-decoration:none;display:block">
+      <div style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
           <div style="flex:1">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
-              <span style="font-size:0.88rem;font-weight:700">${p.name}</span>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">
+              <span style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</span>
               <span style="font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:8px;background:${color}20;color:${color}">${p.tag}</span>
             </div>
             <div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
             <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
           </div>
+          <div style="font-size:0.72rem;color:${color};font-weight:700;flex-shrink:0;padding-top:2px">Open ↗</div>
         </div>
-      </div>`).join('');
+      </div>
+      </a>`).join('');
   }
   document.getElementById('gospel-list').innerHTML  = podList(GOSPEL_PODCASTS,  'var(--accent2)');
   document.getElementById('trading-list').innerHTML = podList(TRADING_PODCASTS, 'var(--accent3)');
@@ -687,15 +695,4 @@ function dotClass(i, r) { return i < r ? `dot filled c${r}` : 'dot'; }
   ];
   document.getElementById('ov-bars').innerHTML = bars.map(b=>`
     <div class="progress-label"><span>${b.lbl}</span><span>${b.pct}%</span></div>
-    <div class="progress-track"><div class="progress-fill" style="${b.style};width:${b.pct}%"></div></div>
-  `).join('');
-
-  document.getElementById('habit-chips').innerHTML = Object.entries(THIS_WEEK).map(([k,v])=>
-    `<div class="habit-chip ${v?'on':''}">${k}</div>`).join('');
-
-  const h = Object.values(THIS_WEEK).filter(Boolean).length;
-  const t2 = Object.keys(THIS_WEEK).length;
-  let msg = done===0 && dsPct===0
-    ? `<strong>You're at the starting line.</strong> Pick up <em>Clear Thinking</em> this month. Open the DS course this week. These first actions set the flywheel spinning.`
-    : h===t2 ? `<strong>Perfect week!</strong> Every habit ticked. You're building a version of yourself that compounds.`
-    : `<strong>You've started.</strong> ${h}/${t2} habits this week. Progress over perfection — one more thing tomorro
+    <div class="progress-track"><div class="prog
