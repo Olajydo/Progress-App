@@ -268,6 +268,65 @@ const THIS_WEEK = {
   "🗣️ Practised articulating idea": false,
   "💻 WQ course module":           false,
 };
+
+// ── DAILY PROMPTS (mirrors email script) ──
+const DAILY_PROMPTS = [
+  { day:"Sunday",    theme:"Reflection",    prompt:"Three questions: What did I do well this week? Where did my thinking let me down? What will I do differently next week?" },
+  { day:"Monday",    theme:"Structure",     prompt:"Before your first important conversation today, write the ONE thing you want the other person to understand. One sentence." },
+  { day:"Tuesday",   theme:"Data Thinking", prompt:"Look at one decision you made recently. What data did you use? What should you have used? What was the gap?" },
+  { day:"Wednesday", theme:"Listening",     prompt:"In your next conversation, fully understand before you respond. Repeat back what they said before adding your view." },
+  { day:"Thursday",  theme:"Clarity",       prompt:"Pick one complex idea you are working with. Explain it in 60 seconds, no jargon. If you struggle, the idea is not clear in your own mind yet." },
+  { day:"Friday",    theme:"Progress",      prompt:"What is one thing you understood this week that you did not understand last week? A shift in how you see something." },
+  { day:"Saturday",  theme:"Reading",       prompt:"Open your current book for 20 minutes. After you close it, write one idea in your own words — not a quote, your own words." },
+];
+
+// ── GOSPEL PODCASTS ──
+const GOSPEL_PODCASTS = [
+  { name:"Elevation with Steven Furtick", host:"Pastor Steven Furtick", freq:"Weekly", why:"Practical, energetic sermons that connect faith to real daily decisions. One of the most-listened church podcasts globally.", link:"https://podcasts.apple.com/podcast/elevation-with-steven-furtick/id350727997", tag:"Motivation" },
+  { name:"Transformation Church", host:"Pastor Michael Todd", freq:"Weekly", why:"Young, relevant, honest. Michael Todd connects gospel to personal growth, identity and purpose in a way that hits differently.", link:"https://podcasts.apple.com/podcast/transformation-church/id1451778650", tag:"Purpose" },
+  { name:"TD Jakes Podcast", host:"Bishop TD Jakes", freq:"Weekly", why:"Powerful and deep. Bishop Jakes bridges faith, leadership and excellence — exactly the combination you are building toward.", link:"https://podcasts.apple.com/podcast/td-jakes-podcast/id1135427979", tag:"Leadership" },
+  { name:"The Bible Project", host:"Tim Mackie & Jon Collins", freq:"Weekly", why:"Intellectually rigorous exploration of scripture. Builds the kind of deep, structured thinking that serves you in every area of life.", link:"https://podcasts.apple.com/podcast/the-bible-project-podcast/id1191684401", tag:"Deep Thinking" },
+  { name:"Joyce Meyer — Enjoying Everyday Life", host:"Joyce Meyer", freq:"Daily", why:"Short, practical and consistent. Perfect for early mornings — a 20-minute episode sets a grounded tone for the day.", link:"https://podcasts.apple.com/podcast/joyce-meyer-enjoying-everyday-life/id1043022617", tag:"Daily" },
+];
+
+// ── TRADING & FINANCE PODCASTS ──
+const TRADING_PODCASTS = [
+  { name:"We Study Billionaires", host:"The Investor's Podcast Network", freq:"Weekly", why:"Studies how the world's greatest investors think — Buffett, Munger, Dalio. Teaches investment principles, not tips.", link:"https://podcasts.apple.com/podcast/we-study-billionaires/id928933489", tag:"Investing" },
+  { name:"Chat With Traders", host:"Aaron Fifield", freq:"Weekly", why:"Deep interviews with professional traders. You hear real strategies, real mistakes, real mindset. No fluff.", link:"https://podcasts.apple.com/podcast/chat-with-traders/id957265404", tag:"Trading" },
+  { name:"Motley Fool Money", host:"The Motley Fool", freq:"Weekly", why:"Accessible, practical stock market analysis. Good for understanding company fundamentals and market thinking.", link:"https://podcasts.apple.com/podcast/motley-fool-money/id174524833", tag:"Stocks" },
+  { name:"Masters in Business", host:"Barry Ritholtz (Bloomberg)", freq:"Weekly", why:"Long-form interviews with finance legends. Builds the kind of big-picture financial thinking that BCG interviewers look for.", link:"https://podcasts.apple.com/podcast/masters-in-business/id955246092", tag:"Big Picture" },
+  { name:"How I Built This", host:"Guy Raz (NPR)", freq:"Weekly", why:"Stories of how great companies were built from scratch. Relevant for ACE Strategy — every founder story has a consulting lesson inside it.", link:"https://podcasts.apple.com/podcast/how-i-built-this-with-guy-raz/id1150510297", tag:"Business" },
+];
+
+// ── DAILY ROUTINE (for 6AM early riser) ──
+// Routine items per day — some days lighter, weekends different
+const ROUTINE = {
+  weekday: [
+    { time:"6:00 AM", task:"Wake up — read your daily email", icon:"📧", category:"morning" },
+    { time:"6:15 AM", task:"Gospel podcast — 15 min", icon:"🙏", category:"morning" },
+    { time:"6:35 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
+    { time:"7:00 AM", task:"Prepare for the day — review today's ONE priority", icon:"🎯", category:"morning" },
+    { time:"Midday",  task:"Finance/trading podcast during break or commute", icon:"🎧", category:"day" },
+    { time:"Before any key meeting", task:"Write the ONE thing you want them to understand", icon:"🧠", category:"day" },
+    { time:"Evening", task:"Rate your thought clarity today (1–5) + one sentence on what shifted", icon:"📓", category:"evening" },
+  ],
+  saturday: [
+    { time:"6:00 AM", task:"Wake up — read your daily email", icon:"📧", category:"morning" },
+    { time:"6:15 AM", task:"Gospel podcast — 15 min", icon:"🙏", category:"morning" },
+    { time:"6:35 AM", task:"Read your book — 30 min (extra time today)", icon:"📚", category:"morning" },
+    { time:"8:00 AM", task:"WorldQuant DS Course — 2–3 hour focused session", icon:"💻", category:"day" },
+    { time:"Afternoon", task:"Finance/trading podcast", icon:"🎧", category:"day" },
+    { time:"Evening",  task:"Weekly reflection — 3 questions (see thought prompt)", icon:"📓", category:"evening" },
+  ],
+  sunday: [
+    { time:"6:00 AM", task:"Wake up — morning prayer", icon:"🙏", category:"morning" },
+    { time:"6:20 AM", task:"Gospel podcast — 20 min", icon:"🎵", category:"morning" },
+    { time:"7:00 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
+    { time:"Morning", task:"Church / worship time", icon:"⛪", category:"day" },
+    { time:"Afternoon", task:"Plan your week — what are your 3 priorities?", icon:"🗓️", category:"day" },
+    { time:"Evening",  task:"Full weekly reflection + update your Life Tracker", icon:"📊", category:"evening" },
+  ],
+};
 </script>
 
 <!-- HEADER -->
@@ -278,16 +337,43 @@ const THIS_WEEK = {
 
 <!-- TABS -->
 <div class="tabs">
-  <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+  <button class="tab-btn active" onclick="showTab('today',this)">☀️ Today</button>
+  <button class="tab-btn" onclick="showTab('overview',this)">Overview</button>
   <button class="tab-btn" onclick="showTab('books',this)">📚 Books</button>
   <button class="tab-btn" onclick="showTab('ds',this)">📊 DS Course</button>
   <button class="tab-btn" onclick="showTab('masters',this)">🎓 Masters</button>
   <button class="tab-btn" onclick="showTab('thought',this)">🧠 Thought</button>
+  <button class="tab-btn" onclick="showTab('podcasts',this)">🎧 Podcasts</button>
   <button class="tab-btn" onclick="showTab('ai',this)">✨ AI Update</button>
 </div>
 
+<!-- ═══ TAB: TODAY ═══ -->
+<div id="tab-today" class="tab-content active">
+  <div class="card" id="today-header-card"></div>
+  <div class="card">
+    <div class="card-title">☀️ Morning Routine</div>
+    <div id="routine-morning"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🌤 During the Day</div>
+    <div id="routine-day"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🌙 Evening</div>
+    <div id="routine-evening"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🧠 Today's Thinking Prompt</div>
+    <div id="today-prompt"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🎧 Today's Podcasts</div>
+    <div id="today-podcasts"></div>
+  </div>
+</div>
+
 <!-- ═══ TAB: OVERVIEW ═══ -->
-<div id="tab-overview" class="tab-content active">
+<div id="tab-overview" class="tab-content">
   <div class="overview-grid" id="ov-grid"></div>
   <div class="card">
     <div class="card-title">Progress at a Glance</div>
@@ -382,6 +468,27 @@ const THIS_WEEK = {
   </div>
 </div>
 
+<!-- ═══ TAB: PODCASTS ═══ -->
+<div id="tab-podcasts" class="tab-content">
+  <div class="card">
+    <div class="card-title">🙏 Gospel Podcasts</div>
+    <div id="gospel-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📈 Trading & Finance Podcasts</div>
+    <div id="trading-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📌 How to use podcasts in your routine</div>
+    <div class="insight-box">
+      <strong>Morning (6:15 AM):</strong> Gospel podcast while getting ready — sets a grounded, focused mindset before the day begins.<br><br>
+      <strong>Midday / commute:</strong> Finance or trading podcast — passive learning that compounds over weeks.<br><br>
+      <strong>Sunday:</strong> Longer gospel episode — deeper reflection to set the tone for the week ahead.<br><br>
+      You don't need to finish every episode. Even 15 minutes daily = <strong>90+ hours of learning per year</strong>.
+    </div>
+  </div>
+</div>
+
 <!-- ═══ TAB: AI UPDATE ═══ -->
 <div id="tab-ai" class="tab-content">
 
@@ -446,6 +553,89 @@ const THIS_WEEK = {
 // INIT
 document.getElementById('lastUp').textContent = ME.lastUpdated;
 
+// ── TODAY TAB ─────────────────────────────────
+(function renderToday() {
+  const now = new Date();
+  const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const todayName = dayNames[now.getDay()];
+  const msPerDay = 1000 * 60 * 60 * 24;
+  const dayCount = Math.floor((now - new Date("2026-06-07")) / msPerDay) + 1;
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const dateStr = todayName + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+
+  // Header card
+  document.getElementById('today-header-card').innerHTML = `
+    <div style="text-align:center;padding:8px 0">
+      <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Day ${Math.max(1,dayCount)} of Building Yourself</div>
+      <div style="font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Good morning, ${ME.name}</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">${dateStr}</div>
+    </div>`;
+
+  // Routine
+  const isSat = now.getDay() === 6;
+  const isSun = now.getDay() === 0;
+  const routine = isSat ? ROUTINE.saturday : isSun ? ROUTINE.sunday : ROUTINE.weekday;
+
+  function routineHTML(items) {
+    return items.map(r => `
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);">
+        <div style="font-size:1rem;flex-shrink:0;margin-top:1px">${r.icon}</div>
+        <div style="flex:1">
+          <div style="font-size:0.72rem;color:var(--muted);font-weight:700;margin-bottom:2px">${r.time}</div>
+          <div style="font-size:0.87rem;font-weight:600">${r.task}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  document.getElementById('routine-morning').innerHTML = routineHTML(routine.filter(r=>r.category==='morning'));
+  document.getElementById('routine-day').innerHTML    = routineHTML(routine.filter(r=>r.category==='day'));
+  document.getElementById('routine-evening').innerHTML = routineHTML(routine.filter(r=>r.category==='evening'));
+
+  // Thinking prompt
+  const p = DAILY_PROMPTS.find(x=>x.day===todayName) || DAILY_PROMPTS[0];
+  document.getElementById('today-prompt').innerHTML = `
+    <div style="font-size:0.72rem;font-weight:800;color:var(--accent1);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">${p.theme}</div>
+    <div style="font-size:0.92rem;font-weight:600;line-height:1.6;color:var(--text)">${p.prompt}</div>`;
+
+  // Today's podcasts — gospel pick cycles by week, trading by day
+  const gospelPick = GOSPEL_PODCASTS[Math.floor(dayCount/7) % GOSPEL_PODCASTS.length];
+  const tradingPick = TRADING_PODCASTS[now.getDay() % TRADING_PODCASTS.length];
+
+  function podcastCard(p, label, color) {
+    return `<div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color}">
+      <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
+      <div style="font-size:0.88rem;font-weight:700;margin-bottom:2px">${p.name}</div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
+      <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
+    </div>`;
+  }
+
+  document.getElementById('today-podcasts').innerHTML =
+    podcastCard(gospelPick, '🙏 Morning Gospel', 'var(--accent2)') +
+    podcastCard(tradingPick, '📈 Midday Finance', 'var(--accent3)');
+})();
+
+// ── PODCASTS TAB ──────────────────────────────
+(function renderPodcasts() {
+  function podList(arr, color) {
+    return arr.map(p => `
+      <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+              <span style="font-size:0.88rem;font-weight:700">${p.name}</span>
+              <span style="font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:8px;background:${color}20;color:${color}">${p.tag}</span>
+            </div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
+            <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('gospel-list').innerHTML  = podList(GOSPEL_PODCASTS,  'var(--accent2)');
+  document.getElementById('trading-list').innerHTML = podList(TRADING_PODCASTS, 'var(--accent3)');
+})();
+
 // Load saved Groq key — hide input if already saved
 (function() {
   const savedKey = localStorage.getItem('groq_api_key');
@@ -508,275 +698,4 @@ function dotClass(i, r) { return i < r ? `dot filled c${r}` : 'dot'; }
   let msg = done===0 && dsPct===0
     ? `<strong>You're at the starting line.</strong> Pick up <em>Clear Thinking</em> this month. Open the DS course this week. These first actions set the flywheel spinning.`
     : h===t2 ? `<strong>Perfect week!</strong> Every habit ticked. You're building a version of yourself that compounds.`
-    : `<strong>You've started.</strong> ${h}/${t2} habits this week. Progress over perfection — one more thing tomorrow.`;
-  document.getElementById('insight-text').innerHTML = msg;
-})();
-
-// ── BOOKS ──
-(function() {
-  const done = BOOKS.filter(b=>b.status==='done').length;
-  const reading = BOOKS.filter(b=>b.status==='reading').length;
-  const onTrack = done >= Math.max(0, new Date().getMonth() - 5);
-
-  document.getElementById('book-stats').innerHTML = `
-    <div class="stat-box"><div class="val" style="color:var(--accent2)">${done}</div><div class="lbl">Completed</div></div>
-    <div class="stat-box"><div class="val" style="color:var(--accent3)">${reading}</div><div class="lbl">In Progress</div></div>
-    <div class="stat-box"><div class="val" style="color:${onTrack?'var(--accent2)':'var(--accent4)'}">${onTrack?'✓':'!'}</div><div class="lbl">${onTrack?'On Track':'Catch Up'}</div></div>`;
-  document.getElementById('book-prog-lbl').textContent = `${done}/${BOOKS.length}`;
-  document.getElementById('book-prog-bar').style.width = Math.round(done/BOOKS.length*100)+'%';
-
-  document.getElementById('book-list').innerHTML = BOOKS.map(b => {
-    const badge = b.status==='done' ? '<span class="badge badge-done">Done ✓</span>'
-      : b.status==='reading' ? '<span class="badge badge-reading">Reading…</span>'
-      : b.status==='next' ? '<span class="badge badge-next">Up Next</span>'
-      : '<span class="badge badge-planned">Planned</span>';
-    const typeBadge = b.type==='ds'
-      ? '<span class="type-badge type-ds">📊 DS</span>'
-      : '<span class="type-badge type-comms">🧠 Comms</span>';
-    const typeDot = b.type==='ds' ? 'background:var(--accent3)' : 'background:var(--accent1)';
-    return `<div class="book-item">
-      <div class="book-month">
-        <div class="mon">${b.month}</div>
-        <div class="type-dot" style="${typeDot}"></div>
-      </div>
-      <div class="book-info">
-        <div class="book-title">${b.title}</div>
-        <div class="book-meta">${b.author}</div>
-        ${b.status==='done' ? `<div class="stars">${stars(b.rating)}</div>` : ''}
-        ${b.takeaway ? `<div class="book-takeaway">💡 ${b.takeaway}</div>` : ''}
-      </div>
-      <div class="book-badge">${badge}${typeBadge}</div>
-    </div>`;
-  }).join('');
-})();
-
-// ── DS COURSE ──
-(function() {
-  const pct = DS_COURSE.totalModules>0 ? Math.round(DS_COURSE.completedModules/DS_COURSE.totalModules*100) : 0;
-  const rem = DS_COURSE.totalModules - DS_COURSE.completedModules;
-  document.getElementById('ds-stats').innerHTML = `
-    <div class="stat-box"><div class="val" style="color:var(--accent3)">${DS_COURSE.completedModules}</div><div class="lbl">Done</div></div>
-    <div class="stat-box"><div class="val" style="color:var(--muted)">${rem}</div><div class="lbl">Remaining</div></div>
-    <div class="stat-box"><div class="val" style="color:var(--accent1)">${pct}%</div><div class="lbl">Complete</div></div>`;
-  document.getElementById('ds-prog-lbl').textContent = `${DS_COURSE.completedModules}/${DS_COURSE.totalModules}`;
-  document.getElementById('ds-prog-bar').style.width = pct+'%';
-  document.getElementById('ds-module-list').innerHTML = DS_COURSE.modules.map((m,i) => {
-    const cls = m.status==='complete'?'ms-complete':m.status==='inprog'?'ms-inprog':'ms-todo';
-    const lbl = m.status==='complete'?'✓ Done':m.status==='inprog'?'⟳ In Progress':`Module ${i+1}`;
-    return `<div class="module-row"><div class="module-name">${m.name}</div><div class="module-status ${cls}">${lbl}</div></div>`;
-  }).join('');
-})();
-
-// ── MASTERS ──
-(function() {
-  const done = MASTERS.milestones.filter(m=>m.status==='done').length;
-  const pct = Math.round(done/MASTERS.milestones.length*100);
-  document.getElementById('ms-prog-lbl').textContent = `${done}/${MASTERS.milestones.length} steps`;
-  document.getElementById('ms-prog-bar').style.width = pct+'%';
-  document.getElementById('ms-list').innerHTML = MASTERS.milestones.map(m => {
-    const dc = m.status==='done'?'done':m.status==='active'?'active':'pending';
-    const ic = m.status==='done'?'✓':m.status==='active'?'▶':'';
-    return `<li class="milestone-item">
-      <div class="ms-dot ${dc}">${ic}</div>
-      <div class="ms-text"><div class="ms-title">${m.label}</div>${m.date?`<div class="ms-date">${m.date}</div>`:''}</div>
-    </li>`;
-  }).join('');
-})();
-
-// ── THOUGHT ──
-(function() {
-  const logged = THOUGHT_LOG.filter(w=>w.rating>0);
-  const avg = logged.length?(logged.reduce((s,w)=>s+w.rating,0)/logged.length).toFixed(1):'–';
-  const best = logged.length?Math.max(...logged.map(w=>w.rating)):'–';
-  const trend = logged.length>=2?(logged[logged.length-1].rating>logged[0].rating?'↑':logged[logged.length-1].rating<logged[0].rating?'↓':'→'):'–';
-  document.getElementById('tc-stats').innerHTML = `
-    <div class="stat-box"><div class="val" style="color:var(--accent1)">${avg}</div><div class="lbl">Avg. Rating</div></div>
-    <div class="stat-box"><div class="val" style="color:var(--accent2)">${best}</div><div class="lbl">Best Week</div></div>
-    <div class="stat-box"><div class="val" style="color:var(--accent3)">${trend}</div><div class="lbl">Trend</div></div>`;
-  document.getElementById('thought-log').innerHTML = THOUGHT_LOG.map(w=>`
-    <div class="week-row">
-      <div class="week-label">${w.week}</div>
-      <div class="rating-dots">${[1,2,3,4,5].map(i=>`<div class="${dotClass(i-1,w.rating)}"></div>`).join('')}</div>
-      <div class="week-note">${w.note||''}</div>
-    </div>`).join('');
-})();
-
-// ══════════════════════════════════════════════
-// AI UPDATE — GROQ INTEGRATION
-// ══════════════════════════════════════════════
-let lastAISuggestion = '';
-
-function saveKey() {
-  const key = document.getElementById('groq-key').value.trim();
-  if (!key) { alert('Please enter your Groq API key.'); return; }
-  localStorage.setItem('groq_api_key', key);
-  document.getElementById('groq-key').value = '';
-  document.getElementById('key-input-row').style.display = 'none';
-  document.getElementById('key-saved-row').classList.add('show');
-  document.getElementById('key-badge').classList.add('show');
-}
-
-function changeKey() {
-  localStorage.removeItem('groq_api_key');
-  document.getElementById('groq-key').value = '';
-  document.getElementById('key-input-row').style.display = 'flex';
-  document.getElementById('key-saved-row').classList.remove('show');
-  document.getElementById('key-badge').classList.remove('show');
-}
-
-function handleFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const key = localStorage.getItem('groq_api_key') || document.getElementById('groq-key').value.trim();
-  if (!key) {
-    alert('Please save your Groq API key first.');
-    return;
-  }
-
-  // Show preview if image
-  const preview = document.getElementById('preview-img');
-  if (file.type.startsWith('image/')) {
-    const reader = new FileReader();
-    reader.onload = e => { preview.src = e.target.result; preview.classList.add('show'); };
-    reader.readAsDataURL(file);
-  } else {
-    preview.classList.remove('show');
-  }
-
-  // Show spinner
-  document.getElementById('ai-spinner').classList.add('show');
-  document.getElementById('ai-result').classList.remove('show');
-  document.getElementById('ai-apply-btn').classList.remove('show');
-
-  const contextSummary = `
-The user has a personal life performance tracker with these goals:
-1. BOOKS (Jun–Dec 2026, 7 books alternating):
-   - Jun: "Clear Thinking" by Shane Parrish (status: ${BOOKS[0].status})
-   - Jul: "Python for Data Analysis" by Wes McKinney (status: ${BOOKS[1].status})
-   - Aug: "The Pyramid Principle" by Barbara Minto (status: ${BOOKS[2].status})
-   - Sep: "Storytelling with Data" by Cole Nussbaumer Knaflic (status: ${BOOKS[3].status})
-   - Oct: "Thinking, Fast and Slow" by Kahneman (status: ${BOOKS[4].status})
-   - Nov: "The Art of Statistics" by Spiegelhalter (status: ${BOOKS[5].status})
-   - Dec: "Crucial Conversations" by Patterson (status: ${BOOKS[6].status})
-2. WORLDQUANT DS COURSE: ${DS_COURSE.completedModules}/${DS_COURSE.totalModules} modules done. Modules: ${DS_COURSE.modules.map((m,i)=>`${i+1}. ${m.name} (${m.status})`).join(', ')}
-3. WORLDQUANT MASTERS milestones: ${MASTERS.milestones.map(m=>`"${m.label}" (${m.status})`).join(', ')}
-4. THOUGHT COMPOSITION weekly log (1-5 rating)
-
-Analyse the uploaded evidence carefully. Based on what you see, suggest SPECIFIC updates to make in the tracker — which book to mark done, which module to complete, what rating to assign, etc. Be concrete and actionable. Format your response clearly.`;
-
-  if (file.type.startsWith('image/')) {
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      const base64 = e.target.result.split(',')[1];
-      await callGroq(key, contextSummary, base64, file.type);
-    };
-    reader.readAsDataURL(file);
-  } else {
-    // Text/document — read as text
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      const textContent = e.target.result;
-      await callGroqText(key, contextSummary, textContent);
-    };
-    reader.readAsText(file);
-  }
-}
-
-async function callGroq(key, context, base64Image, mimeType) {
-  try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'meta-llama/llama-4-scout-17b-16e-instruct',
-        messages: [{
-          role: 'user',
-          content: [
-            { type: 'text', text: context },
-            { type: 'image_url', image_url: { url: `data:${mimeType};base64,${base64Image}` } }
-          ]
-        }],
-        max_tokens: 600
-      })
-    });
-    const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
-    showAIResult(data.choices[0].message.content);
-  } catch (err) {
-    showAIResult('❌ Error: ' + err.message + '\n\nCheck your API key and try again.');
-  }
-}
-
-async function callGroqText(key, context, textContent) {
-  try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        messages: [{
-          role: 'user',
-          content: `${context}\n\nDocument content:\n${textContent.substring(0, 3000)}`
-        }],
-        max_tokens: 600
-      })
-    });
-    const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
-    showAIResult(data.choices[0].message.content);
-  } catch (err) {
-    showAIResult('❌ Error: ' + err.message);
-  }
-}
-
-function showAIResult(text) {
-  document.getElementById('ai-spinner').classList.remove('show');
-  lastAISuggestion = text;
-  document.getElementById('ai-result-text').textContent = text;
-  document.getElementById('ai-result').classList.add('show');
-  document.getElementById('ai-apply-btn').classList.add('show');
-}
-
-function copyUpdateInstructions() {
-  const instructions = `AI UPDATE INSTRUCTIONS:\n\n${lastAISuggestion}\n\nTo apply: open Life_Tracker.html in a text editor, find the DATA BLOCK at the top, and update accordingly.`;
-  navigator.clipboard.writeText(instructions).then(() => {
-    document.getElementById('ai-apply-btn').textContent = '✓ Copied!';
-    setTimeout(() => { document.getElementById('ai-apply-btn').textContent = '📋 Copy Update Instructions'; }, 2500);
-  }).catch(() => {
-    alert('Copy failed — your browser may not support this. Here are the instructions:\n\n' + instructions);
-  });
-}
-
-// Drag-over styling
-const zone = document.getElementById('upload-zone');
-zone.addEventListener('dragover', () => zone.classList.add('dragover'));
-zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-zone.addEventListener('drop', () => zone.classList.remove('dragover'));
-
-// ── PWA INSTALL PROMPT ─────────────────────────
-let deferredPrompt;
-const installBanner = document.createElement('div');
-installBanner.style.cssText = 'display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#6c63ff;color:#fff;padding:13px 22px;border-radius:30px;font-size:0.82rem;font-weight:700;cursor:pointer;z-index:9999;box-shadow:0 4px 20px #6c63ff55;white-space:nowrap;';
-installBanner.textContent = '+ Add to Home Screen';
-installBanner.onclick = async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    installBanner.style.display = 'none';
-  }
-};
-document.body.appendChild(installBanner);
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBanner.style.display = 'block'; });
-window.addEventListener('appinstalled', () => { installBanner.style.display = 'none'; });
-
-// ── SERVICE WORKER (offline support) ───────────
-if ('serviceWorker' in navigator) {
-  const sw = `self.addEventListener('install',e=>e.waitUntil(caches.open('bme-v1')));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
-  const blob = new Blob([sw], {type:'application/javascript'});
-  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
-}
-</script>
-</body>
-</html>
+    : `<strong>You've started.</strong> ${h}/${t2} habits this week. Progress over perfection — one more thing tomorro
