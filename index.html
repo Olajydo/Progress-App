@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Building Me">
 <meta name="theme-color" content="#0f1117">
-<link rel="manifest" href="data:application/json;charset=utf-8,{&quot;name&quot;:&quot;Building Myself&quot;,&quot;short_name&quot;:&quot;Build Me&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%230f1117&quot;,&quot;theme_color&quot;:&quot;%236c63ff&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%236c63ff'/%3E%3Ctext x='256' y='340' font-size='280' text-anchor='middle' fill='white'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}">
 <title>Olajide — Life Performance Tracker</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +16,8 @@
   --accent1: #6c63ff; --accent2: #00c9a7; --accent3: #f7b731; --accent4: #fc5c7d;
   --text: #e8eaf6; --muted: #8b90b0;
 }
-body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; padding: 0 0 40px; }
+html { overflow-x: hidden; width: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; padding: 0 0 60px; width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 
 header { text-align: center; padding: 28px 16px 16px; }
 header h1 { font-size: 1.55rem; font-weight: 800; background: linear-gradient(135deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -699,4 +699,14 @@ function dotClass(i, r) { return i < r ? `dot filled c${r}` : 'dot'; }
 
   const h = Object.values(THIS_WEEK).filter(Boolean).length;
   const t2 = Object.keys(THIS_WEEK).length;
-  let msg = done===
+  let msg = done===0 && dsPct===0
+    ? `<strong>You're at the starting line.</strong> Pick up <em>Clear Thinking</em> this month. Open the DS course this week. These first actions set the flywheel spinning.`
+    : h===t2 ? `<strong>Perfect week!</strong> Every habit ticked. You're building a version of yourself that compounds.`
+    : `<strong>You've started.</strong> ${h}/${t2} habits this week. Progress over perfection — one more thing tomorrow.`;
+  document.getElementById('insight-text').innerHTML = msg;
+})();
+
+// ── BOOKS ──
+(function() {
+  const done = BOOKS.filter(b=>b.status==='done').length;
+  const reading = BOOKS.filt
