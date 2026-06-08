@@ -256,7 +256,9 @@ var ROUTINE = {
     { time:"7:00 AM", task:"Prepare for the day — review your ONE priority", icon:"🎯", category:"morning" },
     { time:"Midday", task:"Finance/trading podcast during break or commute", icon:"🎧", category:"day" },
     { time:"Before meetings", task:"Write the ONE thing you want them to understand", icon:"🧠", category:"day" },
-    { time:"Evening", task:"Rate your thought clarity today (1-5) and write one sentence on what shifted", icon:"📓", category:"evening" }
+    { time:"8:30 PM", task:"WorldQuant DS Course — 45 min focused study. One module at a time, no skipping.", icon:"💻", category:"evening" },
+    { time:"9:15 PM", task:"Rate your thought clarity today (1-5) and write one sentence on what shifted", icon:"📓", category:"evening" },
+    { time:"9:30 PM", task:"Wind down — no screens after this. Protect your 6 AM.", icon:"🌙", category:"evening" }
   ],
   saturday: [
     { time:"6:00 AM", task:"Wake up and read your daily email", icon:"📧", category:"morning" },
@@ -272,7 +274,8 @@ var ROUTINE = {
     { time:"7:00 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
     { time:"Morning", task:"Church and worship time", icon:"⛪", category:"day" },
     { time:"Afternoon", task:"Plan your week — what are your 3 priorities?", icon:"🗓️", category:"day" },
-    { time:"Evening", task:"Full weekly reflection and update your Life Tracker", icon:"📊", category:"evening" }
+    { time:"7:00 PM", task:"WorldQuant DS Course — 30 min light review. Keep the momentum going into the week.", icon:"💻", category:"evening" },
+    { time:"7:30 PM", task:"Full weekly reflection and update your Life Tracker", icon:"📊", category:"evening" }
   ]
 };
 </script>
@@ -939,11 +942,4 @@ window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault();
 window.addEventListener('appinstalled', function() { installBanner.style.display = 'none'; });
 
 // SERVICE WORKER
-if ('serviceWorker' in navigator) {
-  var sw = "self.addEventListener('install',function(e){e.waitUntil(caches.open('bme-v2'))});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request)}))});";
-  var blob = new Blob([sw], { type: 'application/javascript' });
-  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function() {});
-}
-</script>
-</body>
-</html>
+if ('serviceWorker' 
