@@ -114,9 +114,7 @@ header p { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
 .insight-box { background: linear-gradient(135deg, #6c63ff12, #00c9a70c); border: 1px solid #6c63ff35; border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; color: var(--text); line-height: 1.55; margin-top: 10px; }
 .insight-box strong { color: var(--accent1); }
 
-/* ═══════════════════════════════════════════
-   AI UPDATE SECTION
-══════════════════════════════════════════ */
+/* AI UPDATE SECTION */
 .ai-section { background: linear-gradient(135deg, #6c63ff18, #00c9a710); border: 1px solid #6c63ff40; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
 .ai-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent1); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
 .ai-subtitle { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
@@ -155,98 +153,53 @@ header p { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════════
-     ✏️  DATA BLOCK — Edit here to update tracker
-     ═══════════════════════════════════════════════ -->
+<!-- DATA BLOCK — Edit here to update tracker -->
 <script>
-const ME = { name: "Olajide", lastUpdated: "7 June 2026" };
+var ME = { name: "Olajide", lastUpdated: "8 June 2026" };
 
-// ── BOOKS (June–Dec 2026, alternating 🧠 and 📊) ──
-// type: "comms" = thinking/communication, "ds" = data science/technical
-// status: "reading" | "done" | "next" | "planned"
-// rating: 1–5 (0 = not read yet)
-const BOOKS = [
-  {
-    month: "Jun", type: "comms",
-    title: "Clear Thinking", author: "Shane Parrish",
-    status: "next", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Jul", type: "ds",
-    title: "Python for Data Analysis", author: "Wes McKinney",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Aug", type: "comms",
-    title: "The Pyramid Principle", author: "Barbara Minto",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Sep", type: "ds",
-    title: "Storytelling with Data", author: "Cole Nussbaumer Knaflic",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Oct", type: "comms",
-    title: "Thinking, Fast and Slow", author: "Daniel Kahneman",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Nov", type: "ds",
-    title: "The Art of Statistics", author: "David Spiegelhalter",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
-  {
-    month: "Dec", type: "comms",
-    title: "Crucial Conversations", author: "Patterson et al.",
-    status: "planned", rating: 0,
-    takeaway: ""
-  },
+var BOOKS = [
+  { month: "Jun", type: "comms", title: "Clear Thinking", author: "Shane Parrish", status: "next", rating: 0, takeaway: "" },
+  { month: "Jul", type: "ds", title: "Python for Data Analysis", author: "Wes McKinney", status: "planned", rating: 0, takeaway: "" },
+  { month: "Aug", type: "comms", title: "The Pyramid Principle", author: "Barbara Minto", status: "planned", rating: 0, takeaway: "" },
+  { month: "Sep", type: "ds", title: "Storytelling with Data", author: "Cole Nussbaumer Knaflic", status: "planned", rating: 0, takeaway: "" },
+  { month: "Oct", type: "comms", title: "Thinking, Fast and Slow", author: "Daniel Kahneman", status: "planned", rating: 0, takeaway: "" },
+  { month: "Nov", type: "ds", title: "The Art of Statistics", author: "David Spiegelhalter", status: "planned", rating: 0, takeaway: "" },
+  { month: "Dec", type: "comms", title: "Crucial Conversations", author: "Patterson et al.", status: "planned", rating: 0, takeaway: "" }
 ];
 
-// ── WORLDQUANT DS COURSE ──
-const DS_COURSE = {
+var DS_COURSE = {
   completedModules: 0,
   totalModules: 10,
   targetDate: "Dec 2026",
   modules: [
-    { name: "Python & Data Foundations",       status: "todo" },
-    { name: "Data Wrangling with Pandas",       status: "todo" },
-    { name: "Exploratory Data Analysis",        status: "todo" },
-    { name: "Statistical Inference",            status: "todo" },
-    { name: "Machine Learning Fundamentals",    status: "todo" },
-    { name: "Supervised Learning",              status: "todo" },
-    { name: "Unsupervised Learning",            status: "todo" },
-    { name: "Model Evaluation & Validation",    status: "todo" },
-    { name: "Time Series Analysis",             status: "todo" },
-    { name: "Capstone Project",                 status: "todo" },
+    { name: "Python & Data Foundations", status: "todo" },
+    { name: "Data Wrangling with Pandas", status: "todo" },
+    { name: "Exploratory Data Analysis", status: "todo" },
+    { name: "Statistical Inference", status: "todo" },
+    { name: "Machine Learning Fundamentals", status: "todo" },
+    { name: "Supervised Learning", status: "todo" },
+    { name: "Unsupervised Learning", status: "todo" },
+    { name: "Model Evaluation & Validation", status: "todo" },
+    { name: "Time Series Analysis", status: "todo" },
+    { name: "Capstone Project", status: "todo" }
   ]
 };
 
-// ── WORLDQUANT MASTERS ──
-const MASTERS = {
+var MASTERS = {
   milestones: [
-    { label: "Research programme requirements",   status: "pending", date: "" },
-    { label: "Complete DS course prerequisite",   status: "pending", date: "" },
-    { label: "Application submitted",             status: "pending", date: "" },
-    { label: "Application accepted",              status: "pending", date: "" },
-    { label: "Enrolled",                          status: "pending", date: "" },
-    { label: "First module completed",            status: "pending", date: "" },
-    { label: "Mid-programme review",              status: "pending", date: "" },
-    { label: "Dissertation submitted",            status: "pending", date: "" },
-    { label: "Graduated 🎓",                      status: "pending", date: "" },
+    { label: "Research programme requirements", status: "pending", date: "" },
+    { label: "Complete DS course prerequisite", status: "pending", date: "" },
+    { label: "Application submitted", status: "pending", date: "" },
+    { label: "Application accepted", status: "pending", date: "" },
+    { label: "Enrolled", status: "pending", date: "" },
+    { label: "First module completed", status: "pending", date: "" },
+    { label: "Mid-programme review", status: "pending", date: "" },
+    { label: "Dissertation submitted", status: "pending", date: "" },
+    { label: "Graduated", status: "pending", date: "" }
   ]
 };
 
-// ── THOUGHT COMPOSITION (June–Dec 2026 weekly) ──
-// rating 1–5, note = one sentence
-const THOUGHT_LOG = [
+var THOUGHT_LOG = [
   { week: "W1 Jun", rating: 0, note: "" },
   { week: "W2 Jun", rating: 0, note: "" },
   { week: "W3 Jun", rating: 0, note: "" },
@@ -258,82 +211,76 @@ const THOUGHT_LOG = [
   { week: "W1 Aug", rating: 0, note: "" },
   { week: "W2 Aug", rating: 0, note: "" },
   { week: "W3 Aug", rating: 0, note: "" },
-  { week: "W4 Aug", rating: 0, note: "" },
+  { week: "W4 Aug", rating: 0, note: "" }
 ];
 
-// ── THIS WEEK'S HABITS ──
-const THIS_WEEK = {
-  "📚 Read ≥20 min":               false,
-  "📓 Reflect / journal":          false,
-  "🎧 Podcast / lecture":          false,
-  "🗣️ Practised articulating idea": false,
-  "💻 WQ course module":           false,
+var THIS_WEEK = {
+  "Read 20+ min": false,
+  "Reflect / journal": false,
+  "Podcast / lecture": false,
+  "Practised articulating idea": false,
+  "WQ course module": false
 };
 
-// ── DAILY PROMPTS (mirrors email script) ──
-const DAILY_PROMPTS = [
+var DAILY_PROMPTS = [
   { day:"Sunday",    theme:"Reflection",    prompt:"Three questions: What did I do well this week? Where did my thinking let me down? What will I do differently next week?" },
   { day:"Monday",    theme:"Structure",     prompt:"Before your first important conversation today, write the ONE thing you want the other person to understand. One sentence." },
   { day:"Tuesday",   theme:"Data Thinking", prompt:"Look at one decision you made recently. What data did you use? What should you have used? What was the gap?" },
   { day:"Wednesday", theme:"Listening",     prompt:"In your next conversation, fully understand before you respond. Repeat back what they said before adding your view." },
   { day:"Thursday",  theme:"Clarity",       prompt:"Pick one complex idea you are working with. Explain it in 60 seconds, no jargon. If you struggle, the idea is not clear in your own mind yet." },
   { day:"Friday",    theme:"Progress",      prompt:"What is one thing you understood this week that you did not understand last week? A shift in how you see something." },
-  { day:"Saturday",  theme:"Reading",       prompt:"Open your current book for 20 minutes. After you close it, write one idea in your own words — not a quote, your own words." },
+  { day:"Saturday",  theme:"Reading",       prompt:"Open your current book for 20 minutes. After you close it, write one idea in your own words — not a quote, your own words." }
 ];
 
-// ── GOSPEL PODCASTS ──
-const GOSPEL_PODCASTS = [
+var GOSPEL_PODCASTS = [
   { name:"Elevation with Steven Furtick", host:"Pastor Steven Furtick", freq:"Weekly", why:"Practical, energetic sermons that connect faith to real daily decisions. One of the most-listened church podcasts globally.", link:"https://open.spotify.com/show/3JHdDKzR41TDr1SMCO91a2", tag:"Motivation" },
   { name:"Transformation Church", host:"Pastor Michael Todd", freq:"Weekly", why:"Young, relevant, honest. Michael Todd connects gospel to personal growth, identity and purpose in a way that hits differently.", link:"https://open.spotify.com/show/21rPqHtBo7uNV6q8RBYrBB", tag:"Purpose" },
   { name:"TD Jakes Podcast", host:"Bishop TD Jakes", freq:"Weekly", why:"Powerful and deep. Bishop Jakes bridges faith, leadership and excellence — exactly the combination you are building toward.", link:"https://tdjakes.org/podcast/", tag:"Leadership" },
-  { name:"The Bible Project", host:"Tim Mackie & Jon Collins", freq:"Weekly", why:"Intellectually rigorous exploration of scripture. Builds the kind of deep, structured thinking that serves you in every area of life.", link:"https://bibleproject.com/podcast/", tag:"Deep Thinking" },
-  { name:"Joyce Meyer — Enjoying Everyday Life", host:"Joyce Meyer", freq:"Daily", why:"Short, practical and consistent. Perfect for early mornings — a 20-minute episode sets a grounded tone for the day.", link:"https://open.spotify.com/show/3XfCHlqBBUXuqBqGZcHLHO", tag:"Daily" },
+  { name:"The Bible Project", host:"Tim Mackie and Jon Collins", freq:"Weekly", why:"Intellectually rigorous exploration of scripture. Builds the kind of deep, structured thinking that serves you in every area of life.", link:"https://bibleproject.com/podcast/", tag:"Deep Thinking" },
+  { name:"Joyce Meyer Enjoying Everyday Life", host:"Joyce Meyer", freq:"Daily", why:"Short, practical and consistent. Perfect for early mornings — a 20-minute episode sets a grounded tone for the day.", link:"https://open.spotify.com/show/3XfCHlqBBUXuqBqGZcHLHO", tag:"Daily" }
 ];
 
-// ── TRADING & FINANCE PODCASTS ──
-const TRADING_PODCASTS = [
-  { name:"We Study Billionaires", host:"The Investor's Podcast Network", freq:"Weekly", why:"Studies how the world's greatest investors think — Buffett, Munger, Dalio. Teaches investment principles, not tips.", link:"https://open.spotify.com/show/98PTFD7XdQlyFiGMmxCTHJ", tag:"Investing" },
+var TRADING_PODCASTS = [
+  { name:"We Study Billionaires", host:"The Investor's Podcast Network", freq:"Weekly", why:"Studies how the world's greatest investors think. Teaches investment principles, not tips.", link:"https://open.spotify.com/show/98PTFD7XdQlyFiGMmxCTHJ", tag:"Investing" },
   { name:"Chat With Traders", host:"Aaron Fifield", freq:"Weekly", why:"Deep interviews with professional traders. You hear real strategies, real mistakes, real mindset. No fluff.", link:"https://chatwithtraders.com/", tag:"Trading" },
   { name:"Motley Fool Money", host:"The Motley Fool", freq:"Weekly", why:"Accessible, practical stock market analysis. Good for understanding company fundamentals and market thinking.", link:"https://www.fool.com/podcasts/motley-fool-money/", tag:"Stocks" },
-  { name:"Masters in Business", host:"Barry Ritholtz — Bloomberg", freq:"Weekly", why:"Long-form interviews with finance legends. Builds the big-picture financial thinking that BCG interviewers look for.", link:"https://open.spotify.com/show/3hDbnvdnGFzRnfC3Gc5t50", tag:"Big Picture" },
-  { name:"How I Built This", host:"Guy Raz — NPR", freq:"Weekly", why:"Stories of how great companies were built from scratch. Relevant for ACE Strategy — every founder story has a consulting lesson inside it.", link:"https://open.spotify.com/show/6E709HRH7XaiZrMfgtNCun", tag:"Business" },
+  { name:"Masters in Business", host:"Barry Ritholtz Bloomberg", freq:"Weekly", why:"Long-form interviews with finance legends. Builds the big-picture financial thinking that BCG interviewers look for.", link:"https://open.spotify.com/show/3hDbnvdnGFzRnfC3Gc5t50", tag:"Big Picture" },
+  { name:"How I Built This", host:"Guy Raz NPR", freq:"Weekly", why:"Stories of how great companies were built from scratch. Every founder story has a consulting lesson inside it.", link:"https://open.spotify.com/show/6E709HRH7XaiZrMfgtNCun", tag:"Business" }
 ];
 
-// ── DAILY ROUTINE (for 6AM early riser) ──
-// Routine items per day — some days lighter, weekends different
-const ROUTINE = {
+var ROUTINE = {
   weekday: [
-    { time:"6:00 AM", task:"Wake up — read your daily email", icon:"📧", category:"morning" },
+    { time:"6:00 AM", task:"Wake up and read your daily email", icon:"📧", category:"morning" },
     { time:"6:15 AM", task:"Gospel podcast — 15 min", icon:"🙏", category:"morning" },
     { time:"6:35 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
-    { time:"7:00 AM", task:"Prepare for the day — review today's ONE priority", icon:"🎯", category:"morning" },
-    { time:"Midday",  task:"Finance/trading podcast during break or commute", icon:"🎧", category:"day" },
-    { time:"Before any key meeting", task:"Write the ONE thing you want them to understand", icon:"🧠", category:"day" },
-    { time:"Evening", task:"Rate your thought clarity today (1–5) + one sentence on what shifted", icon:"📓", category:"evening" },
+    { time:"7:00 AM", task:"Prepare for the day — review your ONE priority", icon:"🎯", category:"morning" },
+    { time:"Midday", task:"Finance/trading podcast during break or commute", icon:"🎧", category:"day" },
+    { time:"Before meetings", task:"Write the ONE thing you want them to understand", icon:"🧠", category:"day" },
+    { time:"Evening", task:"Rate your thought clarity today (1-5) and write one sentence on what shifted", icon:"📓", category:"evening" }
   ],
   saturday: [
-    { time:"6:00 AM", task:"Wake up — read your daily email", icon:"📧", category:"morning" },
+    { time:"6:00 AM", task:"Wake up and read your daily email", icon:"📧", category:"morning" },
     { time:"6:15 AM", task:"Gospel podcast — 15 min", icon:"🙏", category:"morning" },
     { time:"6:35 AM", task:"Read your book — 30 min (extra time today)", icon:"📚", category:"morning" },
-    { time:"8:00 AM", task:"WorldQuant DS Course — 2–3 hour focused session", icon:"💻", category:"day" },
+    { time:"8:00 AM", task:"WorldQuant DS Course — 2 to 3 hour focused session", icon:"💻", category:"day" },
     { time:"Afternoon", task:"Finance/trading podcast", icon:"🎧", category:"day" },
-    { time:"Evening",  task:"Weekly reflection — 3 questions (see thought prompt)", icon:"📓", category:"evening" },
+    { time:"Evening", task:"Weekly reflection — 3 questions (see thought prompt)", icon:"📓", category:"evening" }
   ],
   sunday: [
     { time:"6:00 AM", task:"Wake up — morning prayer", icon:"🙏", category:"morning" },
     { time:"6:20 AM", task:"Gospel podcast — 20 min", icon:"🎵", category:"morning" },
     { time:"7:00 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
-    { time:"Morning", task:"Church / worship time", icon:"⛪", category:"day" },
+    { time:"Morning", task:"Church and worship time", icon:"⛪", category:"day" },
     { time:"Afternoon", task:"Plan your week — what are your 3 priorities?", icon:"🗓️", category:"day" },
-    { time:"Evening",  task:"Full weekly reflection + update your Life Tracker", icon:"📊", category:"evening" },
-  ],
+    { time:"Evening", task:"Full weekly reflection and update your Life Tracker", icon:"📊", category:"evening" }
+  ]
 };
 </script>
 
 <!-- HEADER -->
 <header>
   <h1>Building Myself 🚀</h1>
-  <p>Olajide &nbsp;·&nbsp; June – December 2026 &nbsp;·&nbsp; Last updated: <span id="lastUp"></span></p>
+  <p>Olajide &nbsp;&middot;&nbsp; June – December 2026 &nbsp;&middot;&nbsp; Last updated: <span id="lastUp"></span></p>
 </header>
 
 <!-- TABS -->
@@ -348,7 +295,7 @@ const ROUTINE = {
   <button class="tab-btn" onclick="showTab('ai',this)">✨ AI Update</button>
 </div>
 
-<!-- ═══ TAB: TODAY ═══ -->
+<!-- TAB: TODAY -->
 <div id="tab-today" class="tab-content active">
   <div class="card" id="today-header-card"></div>
   <div class="card">
@@ -373,7 +320,7 @@ const ROUTINE = {
   </div>
 </div>
 
-<!-- ═══ TAB: OVERVIEW ═══ -->
+<!-- TAB: OVERVIEW -->
 <div id="tab-overview" class="tab-content">
   <div class="overview-grid" id="ov-grid"></div>
   <div class="card">
@@ -390,7 +337,7 @@ const ROUTINE = {
   </div>
 </div>
 
-<!-- ═══ TAB: BOOKS ═══ -->
+<!-- TAB: BOOKS -->
 <div id="tab-books" class="tab-content">
   <div class="card">
     <div class="card-title">Reading Plan — Jun to Dec 2026</div>
@@ -398,8 +345,8 @@ const ROUTINE = {
     <div class="progress-label"><span>Books read</span><span id="book-prog-lbl"></span></div>
     <div class="progress-track"><div class="progress-fill" id="book-prog-bar" style="background:var(--accent2)"></div></div>
     <div style="display:flex;gap:12px;margin-top:4px">
-      <span style="font-size:0.72rem;color:var(--accent1)">● Thinking &amp; Communication</span>
-      <span style="font-size:0.72rem;color:var(--accent3)">● Data Science / Technical</span>
+      <span style="font-size:0.72rem;color:var(--accent1)">&#9679; Thinking &amp; Communication</span>
+      <span style="font-size:0.72rem;color:var(--accent3)">&#9679; Data Science / Technical</span>
     </div>
   </div>
   <div class="card">
@@ -407,16 +354,16 @@ const ROUTINE = {
     <div id="book-list"></div>
   </div>
   <div class="card">
-    <div class="card-title">📌 Why This Alternating Pattern?</div>
+    <div class="card-title">Why This Alternating Pattern?</div>
     <div class="insight-box">
       <strong>Odd months (Jun, Aug, Oct, Dec):</strong> Thinking &amp; Communication — directly trains how you compose thoughts in conversations.<br><br>
       <strong>Even months (Jul, Sep, Nov):</strong> Data Science — feeds your WorldQuant coursework and makes technical concepts stick longer.<br><br>
-      The two reinforce each other. Being able to <em>explain</em> data ideas clearly in meetings is the superpower you're building.
+      The two reinforce each other. Being able to <em>explain</em> data ideas clearly in meetings is the superpower you are building.
     </div>
   </div>
 </div>
 
-<!-- ═══ TAB: DS COURSE ═══ -->
+<!-- TAB: DS COURSE -->
 <div id="tab-ds" class="tab-content">
   <div class="card">
     <div class="card-title">WorldQuant — Data Science Course</div>
@@ -429,12 +376,12 @@ const ROUTINE = {
     <div id="ds-module-list"></div>
   </div>
   <div class="card">
-    <div class="card-title">📌 Cadence Tip</div>
-    <div class="insight-box">Fix a <strong>weekly time slot</strong> — e.g. Saturday 8–11am. Treat it like a meeting you can't cancel. One module per week = course done by end of 2026. Your July and September books (<em>Python for Data Analysis</em>, <em>Storytelling with Data</em>) will run alongside and reinforce what you're learning in the course.</div>
+    <div class="card-title">Cadence Tip</div>
+    <div class="insight-box">Fix a <strong>weekly time slot</strong> — e.g. Saturday 8–11am. Treat it like a meeting you cannot cancel. One module per week = course done by end of 2026. Your July and September books will run alongside and reinforce what you are learning.</div>
   </div>
 </div>
 
-<!-- ═══ TAB: MASTERS ═══ -->
+<!-- TAB: MASTERS -->
 <div id="tab-masters" class="tab-content">
   <div class="card">
     <div class="card-title">MSc Data Science — WorldQuant University</div>
@@ -446,56 +393,55 @@ const ROUTINE = {
     <ul class="milestone-list" id="ms-list"></ul>
   </div>
   <div class="card">
-    <div class="card-title">📌 The Path</div>
-    <div class="insight-box">Complete the <strong>DS course first</strong> — it's a prerequisite. The MSc is fully online and built for working professionals. You can run ACE Strategy and study at the same time. The milestones here are your map; the DS course is the first gate.</div>
+    <div class="card-title">The Path</div>
+    <div class="insight-box">Complete the <strong>DS course first</strong> — it is a prerequisite. The MSc is fully online and built for working professionals. You can run ACE Strategy and study at the same time. The milestones here are your map; the DS course is the first gate.</div>
   </div>
 </div>
 
-<!-- ═══ TAB: THOUGHT ═══ -->
+<!-- TAB: THOUGHT -->
 <div id="tab-thought" class="tab-content">
   <div class="card">
     <div class="card-title">Thought Composition — Weekly Log</div>
     <div class="stat-row" id="tc-stats"></div>
-    <div class="section-label">1 = struggled to express &nbsp;·&nbsp; 3 = okay &nbsp;·&nbsp; 5 = expressed clearly</div>
+    <div class="section-label">1 = struggled to express &nbsp;&middot;&nbsp; 3 = okay &nbsp;&middot;&nbsp; 5 = expressed clearly</div>
     <div id="thought-log"></div>
   </div>
   <div class="card">
-    <div class="card-title">📌 Daily Practice</div>
+    <div class="card-title">Daily Practice</div>
     <div class="insight-box">
-      <strong>Before you speak:</strong> pause 2 seconds, ask — "What's the one thing I want them to understand?"<br><br>
+      <strong>Before you speak:</strong> pause 2 seconds, ask — what is the one thing I want them to understand?<br><br>
       <strong>After an important conversation:</strong> spend 60 seconds writing what you <em>said</em> vs what you <em>meant</em>. The gap is where you grow.<br><br>
-      <strong>Your reading feeds this directly.</strong> Clear Thinking (Jun) → Pyramid Principle (Aug) → Thinking Fast &amp; Slow (Oct) → Crucial Conversations (Dec). Each book gives you a new tool.
+      <strong>Your reading feeds this directly.</strong> Clear Thinking (Jun) then Pyramid Principle (Aug) then Thinking Fast and Slow (Oct) then Crucial Conversations (Dec). Each book gives you a new tool.
     </div>
   </div>
 </div>
 
-<!-- ═══ TAB: PODCASTS ═══ -->
+<!-- TAB: PODCASTS -->
 <div id="tab-podcasts" class="tab-content">
   <div class="card">
     <div class="card-title">🙏 Gospel Podcasts</div>
     <div id="gospel-list"></div>
   </div>
   <div class="card">
-    <div class="card-title">📈 Trading & Finance Podcasts</div>
+    <div class="card-title">📈 Trading &amp; Finance Podcasts</div>
     <div id="trading-list"></div>
   </div>
   <div class="card">
-    <div class="card-title">📌 How to use podcasts in your routine</div>
+    <div class="card-title">How to use podcasts in your routine</div>
     <div class="insight-box">
       <strong>Morning (6:15 AM):</strong> Gospel podcast while getting ready — sets a grounded, focused mindset before the day begins.<br><br>
       <strong>Midday / commute:</strong> Finance or trading podcast — passive learning that compounds over weeks.<br><br>
       <strong>Sunday:</strong> Longer gospel episode — deeper reflection to set the tone for the week ahead.<br><br>
-      You don't need to finish every episode. Even 15 minutes daily = <strong>90+ hours of learning per year</strong>.
+      Even 15 minutes daily = <strong>90+ hours of learning per year</strong>.
     </div>
   </div>
 </div>
 
-<!-- ═══ TAB: AI UPDATE ═══ -->
+<!-- TAB: AI UPDATE -->
 <div id="tab-ai" class="tab-content">
-
   <div class="ai-section">
     <div class="ai-title">✨ AI Evidence Update <span class="key-saved-badge" id="key-badge">Key saved ✓</span></div>
-    <div class="ai-subtitle">Upload a photo or document as evidence — a course completion screenshot, book cover, certificate, or notes — and AI will read it and suggest what to update in your tracker.</div>
+    <div class="ai-subtitle">Upload a photo or document as evidence — a course completion screenshot, book cover, or certificate — and AI will suggest what to update in your tracker.</div>
 
     <div class="ai-key-row" id="key-input-row">
       <input class="ai-key-input" id="groq-key" type="password" placeholder="Enter your Groq API key (free at console.groq.com)" />
@@ -513,7 +459,6 @@ const ROUTINE = {
     </div>
 
     <img class="preview-img" id="preview-img" alt="preview" />
-
     <div class="ai-spinner" id="ai-spinner">🤖 Analysing your evidence…</div>
 
     <div class="ai-result" id="ai-result">
@@ -529,121 +474,327 @@ const ROUTINE = {
     <div class="insight-box">
       1. Get a free API key at <strong>console.groq.com</strong> (takes 2 minutes, no card needed)<br><br>
       2. Paste your key above and tap <strong>Save Key</strong><br><br>
-      3. Upload any evidence — a screenshot showing you completed a module, a photo of your book, or a certificate<br><br>
-      4. The AI reads the image and tells you exactly what to update in your tracker (which book to mark done, which module to complete, etc.)<br><br>
-      5. Tap <strong>Copy Update Instructions</strong> and follow the steps to edit the data block at the top of this file
+      3. Upload any evidence — a screenshot, photo of your book, or a certificate<br><br>
+      4. The AI reads it and tells you exactly what to update in your tracker<br><br>
+      5. Tap <strong>Copy Update Instructions</strong> and follow the steps
     </div>
   </div>
-
-  <div class="card">
-    <div class="card-title">Evidence Examples</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-      <div style="background:var(--card2);border-radius:8px;padding:10px;font-size:0.8rem">📸 <strong>Screenshot of course completion</strong> → AI marks the module done</div>
-      <div style="background:var(--card2);border-radius:8px;padding:10px;font-size:0.8rem">📚 <strong>Photo of book you finished</strong> → AI marks book done and asks for your rating</div>
-      <div style="background:var(--card2);border-radius:8px;padding:10px;font-size:0.8rem">📜 <strong>Certificate or acceptance letter</strong> → AI updates the Masters milestone</div>
-      <div style="background:var(--card2);border-radius:8px;padding:10px;font-size:0.8rem">📝 <strong>Your notes or journal page</strong> → AI extracts key takeaways and suggests a thought clarity rating</div>
-    </div>
-  </div>
-
 </div>
 
-<div class="footer">Built for Olajide &nbsp;·&nbsp; Jun–Dec 2026 &nbsp;·&nbsp; Keep going 💪</div>
+<div class="footer">Built for Olajide &nbsp;&middot;&nbsp; Jun–Dec 2026 &nbsp;&middot;&nbsp; Keep going</div>
 
-<!-- ═══════════════════════════════ RENDER SCRIPT ═══ -->
+<!-- RENDER SCRIPT -->
 <script>
-// INIT
 document.getElementById('lastUp').textContent = ME.lastUpdated;
 
-// ── TODAY TAB ─────────────────────────────────
-(function renderToday() {
-  const now = new Date();
-  const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const todayName = dayNames[now.getDay()];
-  const msPerDay = 1000 * 60 * 60 * 24;
-  const dayCount = Math.floor((now - new Date("2026-06-07")) / msPerDay) + 1;
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const dateStr = todayName + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+function showTab(id, btn) {
+  var tabs = document.querySelectorAll('.tab-content');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
 
-  // Header card
-  document.getElementById('today-header-card').innerHTML = `
-    <div style="text-align:center;padding:8px 0">
-      <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Day ${Math.max(1,dayCount)} of Building Yourself</div>
-      <div style="font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Good morning, ${ME.name}</div>
-      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">${dateStr}</div>
-    </div>`;
+function stars(n) {
+  if (!n) return '';
+  var s = '';
+  for (var i = 0; i < n; i++) s += '★';
+  for (var i = n; i < 5; i++) s += '☆';
+  return s;
+}
 
-  // Routine
-  const isSat = now.getDay() === 6;
-  const isSun = now.getDay() === 0;
-  const routine = isSat ? ROUTINE.saturday : isSun ? ROUTINE.sunday : ROUTINE.weekday;
+// TODAY TAB
+(function() {
+  var now = new Date();
+  var dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var todayName = dayNames[now.getDay()];
+  var msPerDay = 1000 * 60 * 60 * 24;
+  var dayCount = Math.floor((now - new Date("2026-06-07")) / msPerDay) + 1;
+  if (dayCount < 1) dayCount = 1;
+  var monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var dateStr = todayName + ", " + now.getDate() + " " + monthNames[now.getMonth()] + " " + now.getFullYear();
+
+  document.getElementById('today-header-card').innerHTML =
+    '<div style="text-align:center;padding:8px 0">' +
+    '<div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Day ' + dayCount + ' of Building Yourself</div>' +
+    '<div style="font-size:1.3rem;font-weight:800;color:var(--accent1)">Good morning, ' + ME.name + '</div>' +
+    '<div style="font-size:0.8rem;color:var(--muted);margin-top:4px">' + dateStr + '</div>' +
+    '</div>';
+
+  var isSat = (now.getDay() === 6);
+  var isSun = (now.getDay() === 0);
+  var routine = isSat ? ROUTINE.saturday : isSun ? ROUTINE.sunday : ROUTINE.weekday;
 
   function routineHTML(items) {
-    return items.map(r => `
-      <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);">
-        <div style="font-size:1rem;flex-shrink:0;margin-top:1px">${r.icon}</div>
-        <div style="flex:1">
-          <div style="font-size:0.72rem;color:var(--muted);font-weight:700;margin-bottom:2px">${r.time}</div>
-          <div style="font-size:0.87rem;font-weight:600">${r.task}</div>
-        </div>
-      </div>`).join('');
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var r = items[i];
+      var border = i < items.length - 1 ? 'border-bottom:1px solid var(--border);' : '';
+      html += '<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;' + border + '">' +
+        '<div style="font-size:1rem;flex-shrink:0;margin-top:1px">' + r.icon + '</div>' +
+        '<div style="flex:1">' +
+        '<div style="font-size:0.72rem;color:var(--muted);font-weight:700;margin-bottom:2px">' + r.time + '</div>' +
+        '<div style="font-size:0.87rem;font-weight:600">' + r.task + '</div>' +
+        '</div></div>';
+    }
+    return html;
   }
 
-  document.getElementById('routine-morning').innerHTML = routineHTML(routine.filter(r=>r.category==='morning'));
-  document.getElementById('routine-day').innerHTML    = routineHTML(routine.filter(r=>r.category==='day'));
-  document.getElementById('routine-evening').innerHTML = routineHTML(routine.filter(r=>r.category==='evening'));
+  var morning = [], day = [], evening = [];
+  for (var i = 0; i < routine.length; i++) {
+    if (routine[i].category === 'morning') morning.push(routine[i]);
+    else if (routine[i].category === 'day') day.push(routine[i]);
+    else evening.push(routine[i]);
+  }
+  document.getElementById('routine-morning').innerHTML = routineHTML(morning);
+  document.getElementById('routine-day').innerHTML = routineHTML(day);
+  document.getElementById('routine-evening').innerHTML = routineHTML(evening);
 
-  // Thinking prompt
-  const p = DAILY_PROMPTS.find(x=>x.day===todayName) || DAILY_PROMPTS[0];
-  document.getElementById('today-prompt').innerHTML = `
-    <div style="font-size:0.72rem;font-weight:800;color:var(--accent1);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">${p.theme}</div>
-    <div style="font-size:0.92rem;font-weight:600;line-height:1.6;color:var(--text)">${p.prompt}</div>`;
+  var promptData = DAILY_PROMPTS[0];
+  for (var i = 0; i < DAILY_PROMPTS.length; i++) {
+    if (DAILY_PROMPTS[i].day === todayName) { promptData = DAILY_PROMPTS[i]; break; }
+  }
+  document.getElementById('today-prompt').innerHTML =
+    '<div style="font-size:0.72rem;font-weight:800;color:var(--accent1);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">' + promptData.theme + '</div>' +
+    '<div style="font-size:0.92rem;font-weight:600;line-height:1.6;color:var(--text)">' + promptData.prompt + '</div>';
 
-  // Today's podcasts — gospel pick cycles by week, trading by day
-  const gospelPick = GOSPEL_PODCASTS[Math.floor(dayCount/7) % GOSPEL_PODCASTS.length];
-  const tradingPick = TRADING_PODCASTS[now.getDay() % TRADING_PODCASTS.length];
+  var gospelPick = GOSPEL_PODCASTS[Math.floor(dayCount / 7) % GOSPEL_PODCASTS.length];
+  var tradingPick = TRADING_PODCASTS[now.getDay() % TRADING_PODCASTS.length];
 
-  function podcastCard(p, label, color) {
-    return `<div onclick="window.open('${p.link}','_blank')" style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color};cursor:pointer;-webkit-tap-highlight-color:transparent">
-      <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
-        <div style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</div>
-        <div style="font-size:0.72rem;color:${color};font-weight:800;background:${color}20;padding:3px 8px;border-radius:8px">Open ↗</div>
-      </div>
-      <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
-      <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
-    </div>`;
+  function podcastCard(pod, label, color) {
+    return '<div onclick="window.open(\'' + pod.link + '\',\'_blank\')" style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ' + color + ';cursor:pointer;">' +
+      '<div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;color:' + color + ';margin-bottom:4px">' + label + '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">' +
+      '<div style="font-size:0.88rem;font-weight:700">' + pod.name + '</div>' +
+      '<div style="font-size:0.72rem;color:' + color + ';font-weight:800;padding:3px 8px;background:var(--card);border-radius:8px">Open</div>' +
+      '</div>' +
+      '<div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">' + pod.host + ' · ' + pod.freq + '</div>' +
+      '<div style="font-size:0.78rem;line-height:1.5">' + pod.why + '</div>' +
+      '</div>';
   }
 
   document.getElementById('today-podcasts').innerHTML =
-    podcastCard(gospelPick, '🙏 Morning Gospel', 'var(--accent2)') +
-    podcastCard(tradingPick, '📈 Midday Finance', 'var(--accent3)');
+    podcastCard(gospelPick, 'Morning Gospel', 'var(--accent2)') +
+    podcastCard(tradingPick, 'Midday Finance', 'var(--accent3)');
 })();
 
-// ── PODCASTS TAB ──────────────────────────────
-(function renderPodcasts() {
+// PODCASTS TAB
+(function() {
   function podList(arr, color) {
-    return arr.map(p => `
-      <div onclick="window.open('${p.link}','_blank')" style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
-          <div style="flex:1">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">
-              <span style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</span>
-              <span style="font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:8px;background:${color}20;color:${color}">${p.tag}</span>
-            </div>
-            <div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
-            <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
-          </div>
-          <div style="font-size:0.72rem;color:${color};font-weight:800;flex-shrink:0;padding-top:2px;background:${color}20;padding:3px 8px;border-radius:8px">Open ↗</div>
-        </div>
-      </div>`).join('');
+    var html = '';
+    for (var i = 0; i < arr.length; i++) {
+      var p = arr[i];
+      var border = i < arr.length - 1 ? 'border-bottom:1px solid var(--border);' : '';
+      html += '<div onclick="window.open(\'' + p.link + '\',\'_blank\')" style="padding:12px 0;cursor:pointer;' + border + '">' +
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
+        '<div style="flex:1">' +
+        '<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">' +
+        '<span style="font-size:0.88rem;font-weight:700">' + p.name + '</span>' +
+        '<span style="font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--card2);color:' + color + '">' + p.tag + '</span>' +
+        '</div>' +
+        '<div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px">' + p.host + ' · ' + p.freq + '</div>' +
+        '<div style="font-size:0.78rem;line-height:1.5">' + p.why + '</div>' +
+        '</div>' +
+        '<div style="font-size:0.72rem;color:' + color + ';font-weight:800;flex-shrink:0;padding:3px 8px;background:var(--card2);border-radius:8px">Open</div>' +
+        '</div></div>';
+    }
+    return html;
   }
-  document.getElementById('gospel-list').innerHTML  = podList(GOSPEL_PODCASTS,  'var(--accent2)');
+  document.getElementById('gospel-list').innerHTML = podList(GOSPEL_PODCASTS, 'var(--accent2)');
   document.getElementById('trading-list').innerHTML = podList(TRADING_PODCASTS, 'var(--accent3)');
 })();
 
-// Load saved Groq key — hide input if already saved
+// OVERVIEW TAB
 (function() {
-  const savedKey = localStorage.getItem('groq_api_key');
+  var done = 0, total = BOOKS.length;
+  for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].status === 'done') done++;
+
+  var dsPct = DS_COURSE.totalModules > 0 ? Math.round(DS_COURSE.completedModules / DS_COURSE.totalModules * 100) : 0;
+  var msDone = 0;
+  for (var i = 0; i < MASTERS.milestones.length; i++) if (MASTERS.milestones[i].status === 'done') msDone++;
+  var msPct = Math.round(msDone / MASTERS.milestones.length * 100);
+
+  var loggedRatings = [];
+  for (var i = 0; i < THOUGHT_LOG.length; i++) if (THOUGHT_LOG[i].rating > 0) loggedRatings.push(THOUGHT_LOG[i].rating);
+  var avgT = loggedRatings.length ? (loggedRatings.reduce(function(s, r) { return s + r; }, 0) / loggedRatings.length).toFixed(1) : '–';
+
+  var now = new Date();
+  var start = new Date(2026, 5, 1);
+  var end = new Date(2026, 11, 31);
+  var yearPct = Math.min(100, Math.max(0, Math.round((now - start) / (end - start) * 100)));
+
+  var ovItems = [
+    { icon:'📚', val: done + '/' + total, lbl:'Books Read', color:'var(--accent2)' },
+    { icon:'📊', val: dsPct + '%', lbl:'DS Course', color:'var(--accent3)' },
+    { icon:'🎓', val: msDone + '/' + MASTERS.milestones.length, lbl:'Masters Steps', color:'var(--accent4)' },
+    { icon:'🧠', val: avgT + '/5', lbl:'Avg. Clarity', color:'var(--accent1)' }
+  ];
+  var ovHTML = '';
+  for (var i = 0; i < ovItems.length; i++) {
+    var c = ovItems[i];
+    ovHTML += '<div class="ov-card"><div class="ov-icon">' + c.icon + '</div><div class="ov-val" style="color:' + c.color + '">' + c.val + '</div><div class="ov-lbl">' + c.lbl + '</div></div>';
+  }
+  document.getElementById('ov-grid').innerHTML = ovHTML;
+
+  var bars = [
+    { lbl:'Jun–Dec 2026', pct: yearPct, color:'var(--accent1)' },
+    { lbl:'📚 Books', pct: Math.round(done / total * 100), color:'var(--accent2)' },
+    { lbl:'📊 DS Course', pct: dsPct, color:'var(--accent3)' },
+    { lbl:'🎓 Masters', pct: msPct, color:'var(--accent4)' }
+  ];
+  var barsHTML = '';
+  for (var i = 0; i < bars.length; i++) {
+    var b = bars[i];
+    barsHTML += '<div class="progress-label"><span>' + b.lbl + '</span><span>' + b.pct + '%</span></div>' +
+      '<div class="progress-track"><div class="progress-fill" style="background:' + b.color + ';width:' + b.pct + '%"></div></div>';
+  }
+  document.getElementById('ov-bars').innerHTML = barsHTML;
+
+  var habitHTML = '';
+  var habitKeys = Object.keys(THIS_WEEK);
+  for (var i = 0; i < habitKeys.length; i++) {
+    var on = THIS_WEEK[habitKeys[i]] ? ' on' : '';
+    habitHTML += '<div class="habit-chip' + on + '">' + habitKeys[i] + '</div>';
+  }
+  document.getElementById('habit-chips').innerHTML = habitHTML;
+
+  var habitOn = 0;
+  var habitTotal = habitKeys.length;
+  for (var i = 0; i < habitKeys.length; i++) if (THIS_WEEK[habitKeys[i]]) habitOn++;
+
+  var msg;
+  if (done === 0 && dsPct === 0) {
+    msg = '<strong>You are at the starting line.</strong> Pick up Clear Thinking this month. Open the DS course this week. These first actions set the flywheel spinning.';
+  } else if (habitOn === habitTotal) {
+    msg = '<strong>Perfect week!</strong> Every habit ticked. You are building a version of yourself that compounds.';
+  } else {
+    msg = '<strong>You have started.</strong> ' + habitOn + '/' + habitTotal + ' habits this week. Progress over perfection — one more thing tomorrow.';
+  }
+  document.getElementById('insight-text').innerHTML = msg;
+})();
+
+// BOOKS TAB
+(function() {
+  var done = 0, reading = 0;
+  for (var i = 0; i < BOOKS.length; i++) {
+    if (BOOKS[i].status === 'done') done++;
+    if (BOOKS[i].status === 'reading') reading++;
+  }
+  var onTrack = done >= Math.max(0, new Date().getMonth() - 5);
+
+  document.getElementById('book-stats').innerHTML =
+    '<div class="stat-box"><div class="val" style="color:var(--accent2)">' + done + '</div><div class="lbl">Completed</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:var(--accent3)">' + reading + '</div><div class="lbl">In Progress</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:' + (onTrack ? 'var(--accent2)' : 'var(--accent4)') + '">' + (onTrack ? '✓' : '!') + '</div><div class="lbl">' + (onTrack ? 'On Track' : 'Catch Up') + '</div></div>';
+  document.getElementById('book-prog-lbl').textContent = done + '/' + BOOKS.length;
+  document.getElementById('book-prog-bar').style.width = Math.round(done / BOOKS.length * 100) + '%';
+
+  var bookHTML = '';
+  for (var i = 0; i < BOOKS.length; i++) {
+    var b = BOOKS[i];
+    var badge = b.status === 'done' ? '<span class="badge badge-done">Done</span>'
+      : b.status === 'reading' ? '<span class="badge badge-reading">Reading</span>'
+      : b.status === 'next' ? '<span class="badge badge-next">Up Next</span>'
+      : '<span class="badge badge-planned">Planned</span>';
+    var typeBadge = b.type === 'ds'
+      ? '<span class="type-badge type-ds">DS</span>'
+      : '<span class="type-badge type-comms">Comms</span>';
+    var typeDot = b.type === 'ds' ? 'background:var(--accent3)' : 'background:var(--accent1)';
+    bookHTML += '<div class="book-item">' +
+      '<div class="book-month"><div class="mon">' + b.month + '</div><div class="type-dot" style="' + typeDot + '"></div></div>' +
+      '<div class="book-info">' +
+      '<div class="book-title">' + b.title + '</div>' +
+      '<div class="book-meta">' + b.author + '</div>' +
+      (b.status === 'done' ? '<div class="stars">' + stars(b.rating) + '</div>' : '') +
+      (b.takeaway ? '<div class="book-takeaway">' + b.takeaway + '</div>' : '') +
+      '</div>' +
+      '<div class="book-badge">' + badge + typeBadge + '</div>' +
+      '</div>';
+  }
+  document.getElementById('book-list').innerHTML = bookHTML;
+})();
+
+// DS COURSE TAB
+(function() {
+  var pct = DS_COURSE.totalModules > 0 ? Math.round(DS_COURSE.completedModules / DS_COURSE.totalModules * 100) : 0;
+  var rem = DS_COURSE.totalModules - DS_COURSE.completedModules;
+  document.getElementById('ds-stats').innerHTML =
+    '<div class="stat-box"><div class="val" style="color:var(--accent3)">' + DS_COURSE.completedModules + '</div><div class="lbl">Done</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:var(--muted)">' + rem + '</div><div class="lbl">Remaining</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:var(--accent1)">' + pct + '%</div><div class="lbl">Complete</div></div>';
+  document.getElementById('ds-prog-lbl').textContent = DS_COURSE.completedModules + '/' + DS_COURSE.totalModules;
+  document.getElementById('ds-prog-bar').style.width = pct + '%';
+  var modHTML = '';
+  for (var i = 0; i < DS_COURSE.modules.length; i++) {
+    var m = DS_COURSE.modules[i];
+    var cls = m.status === 'complete' ? 'ms-complete' : m.status === 'inprog' ? 'ms-inprog' : 'ms-todo';
+    var lbl = m.status === 'complete' ? 'Done' : m.status === 'inprog' ? 'In Progress' : 'Module ' + (i + 1);
+    modHTML += '<div class="module-row"><div class="module-name">' + m.name + '</div><div class="module-status ' + cls + '">' + lbl + '</div></div>';
+  }
+  document.getElementById('ds-module-list').innerHTML = modHTML;
+})();
+
+// MASTERS TAB
+(function() {
+  var done = 0;
+  for (var i = 0; i < MASTERS.milestones.length; i++) if (MASTERS.milestones[i].status === 'done') done++;
+  var pct = Math.round(done / MASTERS.milestones.length * 100);
+  document.getElementById('ms-prog-lbl').textContent = done + '/' + MASTERS.milestones.length + ' steps';
+  document.getElementById('ms-prog-bar').style.width = pct + '%';
+  var msHTML = '';
+  for (var i = 0; i < MASTERS.milestones.length; i++) {
+    var m = MASTERS.milestones[i];
+    var dc = m.status === 'done' ? 'done' : m.status === 'active' ? 'active' : 'pending';
+    var ic = m.status === 'done' ? '✓' : m.status === 'active' ? '▶' : '';
+    msHTML += '<li class="milestone-item">' +
+      '<div class="ms-dot ' + dc + '">' + ic + '</div>' +
+      '<div class="ms-text"><div class="ms-title">' + m.label + '</div>' +
+      (m.date ? '<div class="ms-date">' + m.date + '</div>' : '') +
+      '</div></li>';
+  }
+  document.getElementById('ms-list').innerHTML = msHTML;
+})();
+
+// THOUGHT TAB
+(function() {
+  var logged = [];
+  for (var i = 0; i < THOUGHT_LOG.length; i++) if (THOUGHT_LOG[i].rating > 0) logged.push(THOUGHT_LOG[i]);
+  var avg = logged.length ? (logged.reduce(function(s, w) { return s + w.rating; }, 0) / logged.length).toFixed(1) : '–';
+  var best = '–';
+  if (logged.length) {
+    best = 0;
+    for (var i = 0; i < logged.length; i++) if (logged[i].rating > best) best = logged[i].rating;
+  }
+  var trend = '–';
+  if (logged.length >= 2) {
+    if (logged[logged.length - 1].rating > logged[0].rating) trend = '↑';
+    else if (logged[logged.length - 1].rating < logged[0].rating) trend = '↓';
+    else trend = '→';
+  }
+  document.getElementById('tc-stats').innerHTML =
+    '<div class="stat-box"><div class="val" style="color:var(--accent1)">' + avg + '</div><div class="lbl">Avg. Rating</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:var(--accent2)">' + best + '</div><div class="lbl">Best Week</div></div>' +
+    '<div class="stat-box"><div class="val" style="color:var(--accent3)">' + trend + '</div><div class="lbl">Trend</div></div>';
+  var logHTML = '';
+  for (var i = 0; i < THOUGHT_LOG.length; i++) {
+    var w = THOUGHT_LOG[i];
+    var dots = '';
+    for (var d = 0; d < 5; d++) {
+      dots += '<div class="dot' + (d < w.rating ? ' filled c' + w.rating : '') + '"></div>';
+    }
+    logHTML += '<div class="week-row">' +
+      '<div class="week-label">' + w.week + '</div>' +
+      '<div class="rating-dots">' + dots + '</div>' +
+      '<div class="week-note">' + (w.note || '') + '</div>' +
+      '</div>';
+  }
+  document.getElementById('thought-log').innerHTML = logHTML;
+})();
+
+// GROQ API KEY
+(function() {
+  var savedKey = localStorage.getItem('groq_api_key');
   if (savedKey) {
     document.getElementById('key-input-row').style.display = 'none';
     document.getElementById('key-saved-row').classList.add('show');
@@ -651,62 +802,148 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
   }
 })();
 
-function showTab(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
+var lastAISuggestion = '';
+
+function saveKey() {
+  var key = document.getElementById('groq-key').value.trim();
+  if (!key) { alert('Please enter your Groq API key.'); return; }
+  localStorage.setItem('groq_api_key', key);
+  document.getElementById('groq-key').value = '';
+  document.getElementById('key-input-row').style.display = 'none';
+  document.getElementById('key-saved-row').classList.add('show');
+  document.getElementById('key-badge').classList.add('show');
 }
 
-function stars(n) { return n ? '★'.repeat(n) + '☆'.repeat(5-n) : ''; }
-function dotClass(i, r) { return i < r ? `dot filled c${r}` : 'dot'; }
+function changeKey() {
+  localStorage.removeItem('groq_api_key');
+  document.getElementById('key-input-row').style.display = 'flex';
+  document.getElementById('key-saved-row').classList.remove('show');
+  document.getElementById('key-badge').classList.remove('show');
+}
 
-// ── OVERVIEW ──
-(function() {
-  const done = BOOKS.filter(b => b.status === 'done').length;
-  const total = BOOKS.length;
-  const dsPct = DS_COURSE.totalModules > 0 ? Math.round(DS_COURSE.completedModules/DS_COURSE.totalModules*100) : 0;
-  const msDone = MASTERS.milestones.filter(m => m.status === 'done').length;
-  const msPct = Math.round(msDone/MASTERS.milestones.length*100);
-  const logged = THOUGHT_LOG.filter(w => w.rating > 0);
-  const avgT = logged.length ? (logged.reduce((s,w)=>s+w.rating,0)/logged.length).toFixed(1) : '–';
+function handleFile(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var key = localStorage.getItem('groq_api_key') || document.getElementById('groq-key').value.trim();
+  if (!key) { alert('Please save your Groq API key first.'); return; }
 
-  // Year progress Jun–Dec
-  const now = new Date();
-  const start = new Date(2026, 5, 1);
-  const end = new Date(2026, 11, 31);
-  const yearPct = Math.min(100, Math.max(0, Math.round((now-start)/(end-start)*100)));
+  var preview = document.getElementById('preview-img');
+  if (file.type.indexOf('image') === 0) {
+    var reader = new FileReader();
+    reader.onload = function(e) { preview.src = e.target.result; preview.classList.add('show'); };
+    reader.readAsDataURL(file);
+  } else {
+    preview.classList.remove('show');
+  }
 
-  document.getElementById('ov-grid').innerHTML = [
-    { icon:'📚', val:`${done}/${total}`, lbl:'Books Read', color:'var(--accent2)' },
-    { icon:'📊', val:dsPct+'%',          lbl:'DS Course',  color:'var(--accent3)' },
-    { icon:'🎓', val:`${msDone}/${MASTERS.milestones.length}`, lbl:'Masters Steps', color:'var(--accent4)' },
-    { icon:'🧠', val:avgT+'/5',          lbl:'Avg. Clarity', color:'var(--accent1)' },
-  ].map(c=>`<div class="ov-card"><div class="ov-icon">${c.icon}</div><div class="ov-val" style="color:${c.color}">${c.val}</div><div class="ov-lbl">${c.lbl}</div></div>`).join('');
+  document.getElementById('ai-spinner').classList.add('show');
+  document.getElementById('ai-result').classList.remove('show');
+  document.getElementById('ai-apply-btn').classList.remove('show');
 
-  const bars = [
-    { lbl:'Jun–Dec 2026', pct:yearPct, style:'background:linear-gradient(90deg,var(--accent1),var(--accent2))' },
-    { lbl:'📚 Books', pct:Math.round(done/total*100), style:'background:var(--accent2)' },
-    { lbl:'📊 DS Course', pct:dsPct, style:'background:var(--accent3)' },
-    { lbl:'🎓 Masters', pct:msPct, style:'background:var(--accent4)' },
-  ];
-  document.getElementById('ov-bars').innerHTML = bars.map(b=>`
-    <div class="progress-label"><span>${b.lbl}</span><span>${b.pct}%</span></div>
-    <div class="progress-track"><div class="progress-fill" style="${b.style};width:${b.pct}%"></div></div>
-  `).join('');
+  var context = 'Personal tracker for Olajide. Goals: Books (Jun-Dec 2026 alternating), WorldQuant DS course (0/10 modules), WorldQuant Masters milestones. Analyse the evidence and suggest specific updates to the tracker.';
 
-  document.getElementById('habit-chips').innerHTML = Object.entries(THIS_WEEK).map(([k,v])=>
-    `<div class="habit-chip ${v?'on':''}">${k}</div>`).join('');
+  if (file.type.indexOf('image') === 0) {
+    var reader2 = new FileReader();
+    reader2.onload = function(e) {
+      var base64 = e.target.result.split(',')[1];
+      callGroq(key, context, base64, file.type);
+    };
+    reader2.readAsDataURL(file);
+  } else {
+    var reader3 = new FileReader();
+    reader3.onload = function(e) {
+      callGroqText(key, context, e.target.result);
+    };
+    reader3.readAsText(file);
+  }
+}
 
-  const h = Object.values(THIS_WEEK).filter(Boolean).length;
-  const t2 = Object.keys(THIS_WEEK).length;
-  let msg = done===0 && dsPct===0
-    ? `<strong>You're at the starting line.</strong> Pick up <em>Clear Thinking</em> this month. Open the DS course this week. These first actions set the flywheel spinning.`
-    : h===t2 ? `<strong>Perfect week!</strong> Every habit ticked. You're building a version of yourself that compounds.`
-    : `<strong>You've started.</strong> ${h}/${t2} habits this week. Progress over perfection — one more thing tomorrow.`;
-  document.getElementById('insight-text').innerHTML = msg;
-})();
+function callGroq(key, context, base64Image, mimeType) {
+  fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+      messages: [{ role: 'user', content: [
+        { type: 'text', text: context },
+        { type: 'image_url', image_url: { url: 'data:' + mimeType + ';base64,' + base64Image } }
+      ]}],
+      max_tokens: 600
+    })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.error) throw new Error(data.error.message);
+    showAIResult(data.choices[0].message.content);
+  }).catch(function(err) {
+    showAIResult('Error: ' + err.message + '. Check your API key and try again.');
+  });
+}
 
-// ── BOOKS ──
-(function() {
-  const done = BOOKS.filter(b=>b.status==='
+function callGroqText(key, context, textContent) {
+  fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      messages: [{ role: 'user', content: context + '\n\nDocument:\n' + textContent.substring(0, 3000) }],
+      max_tokens: 600
+    })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.error) throw new Error(data.error.message);
+    showAIResult(data.choices[0].message.content);
+  }).catch(function(err) {
+    showAIResult('Error: ' + err.message);
+  });
+}
+
+function showAIResult(text) {
+  document.getElementById('ai-spinner').classList.remove('show');
+  lastAISuggestion = text;
+  document.getElementById('ai-result-text').textContent = text;
+  document.getElementById('ai-result').classList.add('show');
+  document.getElementById('ai-apply-btn').classList.add('show');
+}
+
+function copyUpdateInstructions() {
+  var instructions = 'AI UPDATE INSTRUCTIONS:\n\n' + lastAISuggestion + '\n\nTo apply: open Life_Tracker.html in a text editor, find the DATA BLOCK at the top, and update accordingly.';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(instructions).then(function() {
+      document.getElementById('ai-apply-btn').textContent = 'Copied!';
+      setTimeout(function() { document.getElementById('ai-apply-btn').textContent = 'Copy Update Instructions'; }, 2500);
+    }).catch(function() { alert(instructions); });
+  } else {
+    alert(instructions);
+  }
+}
+
+var zone = document.getElementById('upload-zone');
+zone.addEventListener('dragover', function() { zone.classList.add('dragover'); });
+zone.addEventListener('dragleave', function() { zone.classList.remove('dragover'); });
+zone.addEventListener('drop', function() { zone.classList.remove('dragover'); });
+
+// PWA INSTALL PROMPT
+var deferredPrompt;
+var installBanner = document.createElement('div');
+installBanner.style.cssText = 'display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#6c63ff;color:#fff;padding:13px 22px;border-radius:30px;font-size:0.82rem;font-weight:700;cursor:pointer;z-index:9999;box-shadow:0 4px 20px rgba(108,99,255,0.4);white-space:nowrap;';
+installBanner.textContent = '+ Add to Home Screen';
+installBanner.onclick = function() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function() {
+      deferredPrompt = null;
+      installBanner.style.display = 'none';
+    });
+  }
+};
+document.body.appendChild(installBanner);
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; installBanner.style.display = 'block'; });
+window.addEventListener('appinstalled', function() { installBanner.style.display = 'none'; });
+
+// SERVICE WORKER
+if ('serviceWorker' in navigator) {
+  var sw = "self.addEventListener('install',function(e){e.waitUntil(caches.open('bme-v2'))});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request)}))});";
+  var blob = new Blob([sw], { type: 'application/javascript' });
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function() {});
+}
+</script>
+</body>
+</html>
