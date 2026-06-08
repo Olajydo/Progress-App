@@ -256,9 +256,11 @@ var ROUTINE = {
     { time:"7:00 AM", task:"Prepare for the day — review your ONE priority", icon:"🎯", category:"morning" },
     { time:"Midday", task:"Finance/trading podcast during break or commute", icon:"🎧", category:"day" },
     { time:"Before meetings", task:"Write the ONE thing you want them to understand", icon:"🧠", category:"day" },
-    { time:"8:30 PM", task:"WorldQuant DS Course — 45 min focused study. One module at a time, no skipping.", icon:"💻", category:"evening" },
-    { time:"9:15 PM", task:"Rate your thought clarity today (1-5) and write one sentence on what shifted", icon:"📓", category:"evening" },
-    { time:"9:30 PM", task:"Wind down — no screens after this. Protect your 6 AM.", icon:"🌙", category:"evening" }
+    { time:"7:00 PM", task:"Decompress — dinner, rest, no pressure. Let the day settle.", icon:"🍽️", category:"evening" },
+    { time:"9:00 PM", task:"WorldQuant DS Course — 1 hour focused study. One module at a time, no skipping.", icon:"💻", category:"evening" },
+    { time:"10:00 PM", task:"Rate your thought clarity today (1-5) and write one sentence on what shifted", icon:"📓", category:"evening" },
+    { time:"10:15 PM", task:"Light reading or podcast — wind down mode", icon:"📖", category:"evening" },
+    { time:"12:00 AM", task:"Sleep. 6 hours is enough when your morning is protected.", icon:"🌙", category:"evening" }
   ],
   saturday: [
     { time:"6:00 AM", task:"Wake up and read your daily email", icon:"📧", category:"morning" },
@@ -274,8 +276,9 @@ var ROUTINE = {
     { time:"7:00 AM", task:"Read your book — 20 min", icon:"📚", category:"morning" },
     { time:"Morning", task:"Church and worship time", icon:"⛪", category:"day" },
     { time:"Afternoon", task:"Plan your week — what are your 3 priorities?", icon:"🗓️", category:"day" },
-    { time:"7:00 PM", task:"WorldQuant DS Course — 30 min light review. Keep the momentum going into the week.", icon:"💻", category:"evening" },
-    { time:"7:30 PM", task:"Full weekly reflection and update your Life Tracker", icon:"📊", category:"evening" }
+    { time:"9:00 PM", task:"WorldQuant DS Course — 30 min light review. Keep momentum going into the week.", icon:"💻", category:"evening" },
+    { time:"9:30 PM", task:"Full weekly reflection and update your Life Tracker", icon:"📊", category:"evening" },
+    { time:"10:00 PM", task:"Prepare tomorrow's ONE priority. Set your intention for Monday.", icon:"🎯", category:"evening" }
   ]
 };
 </script>
@@ -933,13 +936,4 @@ installBanner.onclick = function() {
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(function() {
       deferredPrompt = null;
-      installBanner.style.display = 'none';
-    });
-  }
-};
-document.body.appendChild(installBanner);
-window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; installBanner.style.display = 'block'; });
-window.addEventListener('appinstalled', function() { installBanner.style.display = 'none'; });
-
-// SERVICE WORKER
-if ('serviceWorker' 
+      inst
