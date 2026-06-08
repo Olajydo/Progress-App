@@ -282,20 +282,20 @@ const DAILY_PROMPTS = [
 
 // ── GOSPEL PODCASTS ──
 const GOSPEL_PODCASTS = [
-  { name:"Elevation with Steven Furtick", host:"Pastor Steven Furtick", freq:"Weekly", why:"Practical, energetic sermons that connect faith to real daily decisions. One of the most-listened church podcasts globally.", link:"https://podcasts.apple.com/podcast/elevation-with-steven-furtick/id350727997", tag:"Motivation" },
-  { name:"Transformation Church", host:"Pastor Michael Todd", freq:"Weekly", why:"Young, relevant, honest. Michael Todd connects gospel to personal growth, identity and purpose in a way that hits differently.", link:"https://podcasts.apple.com/podcast/transformation-church/id1451778650", tag:"Purpose" },
-  { name:"TD Jakes Podcast", host:"Bishop TD Jakes", freq:"Weekly", why:"Powerful and deep. Bishop Jakes bridges faith, leadership and excellence — exactly the combination you are building toward.", link:"https://podcasts.apple.com/podcast/td-jakes-podcast/id1135427979", tag:"Leadership" },
-  { name:"The Bible Project", host:"Tim Mackie & Jon Collins", freq:"Weekly", why:"Intellectually rigorous exploration of scripture. Builds the kind of deep, structured thinking that serves you in every area of life.", link:"https://podcasts.apple.com/podcast/the-bible-project-podcast/id1191684401", tag:"Deep Thinking" },
-  { name:"Joyce Meyer — Enjoying Everyday Life", host:"Joyce Meyer", freq:"Daily", why:"Short, practical and consistent. Perfect for early mornings — a 20-minute episode sets a grounded tone for the day.", link:"https://podcasts.apple.com/podcast/joyce-meyer-enjoying-everyday-life/id1043022617", tag:"Daily" },
+  { name:"Elevation with Steven Furtick", host:"Pastor Steven Furtick", freq:"Weekly", why:"Practical, energetic sermons that connect faith to real daily decisions. One of the most-listened church podcasts globally.", link:"https://open.spotify.com/show/3JHdDKzR41TDr1SMCO91a2", tag:"Motivation" },
+  { name:"Transformation Church", host:"Pastor Michael Todd", freq:"Weekly", why:"Young, relevant, honest. Michael Todd connects gospel to personal growth, identity and purpose in a way that hits differently.", link:"https://open.spotify.com/show/21rPqHtBo7uNV6q8RBYrBB", tag:"Purpose" },
+  { name:"TD Jakes Podcast", host:"Bishop TD Jakes", freq:"Weekly", why:"Powerful and deep. Bishop Jakes bridges faith, leadership and excellence — exactly the combination you are building toward.", link:"https://tdjakes.org/podcast/", tag:"Leadership" },
+  { name:"The Bible Project", host:"Tim Mackie & Jon Collins", freq:"Weekly", why:"Intellectually rigorous exploration of scripture. Builds the kind of deep, structured thinking that serves you in every area of life.", link:"https://bibleproject.com/podcast/", tag:"Deep Thinking" },
+  { name:"Joyce Meyer — Enjoying Everyday Life", host:"Joyce Meyer", freq:"Daily", why:"Short, practical and consistent. Perfect for early mornings — a 20-minute episode sets a grounded tone for the day.", link:"https://open.spotify.com/show/3XfCHlqBBUXuqBqGZcHLHO", tag:"Daily" },
 ];
 
 // ── TRADING & FINANCE PODCASTS ──
 const TRADING_PODCASTS = [
-  { name:"We Study Billionaires", host:"The Investor's Podcast Network", freq:"Weekly", why:"Studies how the world's greatest investors think — Buffett, Munger, Dalio. Teaches investment principles, not tips.", link:"https://podcasts.apple.com/podcast/we-study-billionaires/id928933489", tag:"Investing" },
-  { name:"Chat With Traders", host:"Aaron Fifield", freq:"Weekly", why:"Deep interviews with professional traders. You hear real strategies, real mistakes, real mindset. No fluff.", link:"https://podcasts.apple.com/podcast/chat-with-traders/id957265404", tag:"Trading" },
-  { name:"Motley Fool Money", host:"The Motley Fool", freq:"Weekly", why:"Accessible, practical stock market analysis. Good for understanding company fundamentals and market thinking.", link:"https://podcasts.apple.com/podcast/motley-fool-money/id174524833", tag:"Stocks" },
-  { name:"Masters in Business", host:"Barry Ritholtz (Bloomberg)", freq:"Weekly", why:"Long-form interviews with finance legends. Builds the kind of big-picture financial thinking that BCG interviewers look for.", link:"https://podcasts.apple.com/podcast/masters-in-business/id955246092", tag:"Big Picture" },
-  { name:"How I Built This", host:"Guy Raz (NPR)", freq:"Weekly", why:"Stories of how great companies were built from scratch. Relevant for ACE Strategy — every founder story has a consulting lesson inside it.", link:"https://podcasts.apple.com/podcast/how-i-built-this-with-guy-raz/id1150510297", tag:"Business" },
+  { name:"We Study Billionaires", host:"The Investor's Podcast Network", freq:"Weekly", why:"Studies how the world's greatest investors think — Buffett, Munger, Dalio. Teaches investment principles, not tips.", link:"https://open.spotify.com/show/98PTFD7XdQlyFiGMmxCTHJ", tag:"Investing" },
+  { name:"Chat With Traders", host:"Aaron Fifield", freq:"Weekly", why:"Deep interviews with professional traders. You hear real strategies, real mistakes, real mindset. No fluff.", link:"https://chatwithtraders.com/", tag:"Trading" },
+  { name:"Motley Fool Money", host:"The Motley Fool", freq:"Weekly", why:"Accessible, practical stock market analysis. Good for understanding company fundamentals and market thinking.", link:"https://www.fool.com/podcasts/motley-fool-money/", tag:"Stocks" },
+  { name:"Masters in Business", host:"Barry Ritholtz — Bloomberg", freq:"Weekly", why:"Long-form interviews with finance legends. Builds the big-picture financial thinking that BCG interviewers look for.", link:"https://open.spotify.com/show/3hDbnvdnGFzRnfC3Gc5t50", tag:"Big Picture" },
+  { name:"How I Built This", host:"Guy Raz — NPR", freq:"Weekly", why:"Stories of how great companies were built from scratch. Relevant for ACE Strategy — every founder story has a consulting lesson inside it.", link:"https://open.spotify.com/show/6E709HRH7XaiZrMfgtNCun", tag:"Business" },
 ];
 
 // ── DAILY ROUTINE (for 6AM early riser) ──
@@ -602,17 +602,15 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
   const tradingPick = TRADING_PODCASTS[now.getDay() % TRADING_PODCASTS.length];
 
   function podcastCard(p, label, color) {
-    return `<a href="${p.link}" target="_blank" style="text-decoration:none;display:block">
-      <div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color};cursor:pointer;transition:opacity 0.15s" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
-        <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
-          <div style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</div>
-          <div style="font-size:0.7rem;color:${color};font-weight:700">Open ↗</div>
-        </div>
-        <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
-        <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
+    return `<div onclick="window.open('${p.link}','_blank')" style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;border-left:3px solid ${color};cursor:pointer;-webkit-tap-highlight-color:transparent">
+      <div style="font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:${color};margin-bottom:4px">${label}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
+        <div style="font-size:0.88rem;font-weight:700;color:var(--text)">${p.name}</div>
+        <div style="font-size:0.72rem;color:${color};font-weight:800;background:${color}20;padding:3px 8px;border-radius:8px">Open ↗</div>
       </div>
-    </a>`;
+      <div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
+      <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
+    </div>`;
   }
 
   document.getElementById('today-podcasts').innerHTML =
@@ -624,8 +622,7 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
 (function renderPodcasts() {
   function podList(arr, color) {
     return arr.map(p => `
-      <a href="${p.link}" target="_blank" style="text-decoration:none;display:block">
-      <div style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+      <div onclick="window.open('${p.link}','_blank')" style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
           <div style="flex:1">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;flex-wrap:wrap">
@@ -635,10 +632,9 @@ document.getElementById('lastUp').textContent = ME.lastUpdated;
             <div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px">${p.host} &nbsp;·&nbsp; ${p.freq}</div>
             <div style="font-size:0.78rem;color:var(--text);line-height:1.5">${p.why}</div>
           </div>
-          <div style="font-size:0.72rem;color:${color};font-weight:700;flex-shrink:0;padding-top:2px">Open ↗</div>
+          <div style="font-size:0.72rem;color:${color};font-weight:800;flex-shrink:0;padding-top:2px;background:${color}20;padding:3px 8px;border-radius:8px">Open ↗</div>
         </div>
-      </div>
-      </a>`).join('');
+      </div>`).join('');
   }
   document.getElementById('gospel-list').innerHTML  = podList(GOSPEL_PODCASTS,  'var(--accent2)');
   document.getElementById('trading-list').innerHTML = podList(TRADING_PODCASTS, 'var(--accent3)');
@@ -695,4 +691,12 @@ function dotClass(i, r) { return i < r ? `dot filled c${r}` : 'dot'; }
   ];
   document.getElementById('ov-bars').innerHTML = bars.map(b=>`
     <div class="progress-label"><span>${b.lbl}</span><span>${b.pct}%</span></div>
-    <div class="progress-track"><div class="prog
+    <div class="progress-track"><div class="progress-fill" style="${b.style};width:${b.pct}%"></div></div>
+  `).join('');
+
+  document.getElementById('habit-chips').innerHTML = Object.entries(THIS_WEEK).map(([k,v])=>
+    `<div class="habit-chip ${v?'on':''}">${k}</div>`).join('');
+
+  const h = Object.values(THIS_WEEK).filter(Boolean).length;
+  const t2 = Object.keys(THIS_WEEK).length;
+  let msg = done===
